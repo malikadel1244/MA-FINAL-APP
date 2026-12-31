@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="MA PROJECTS">
+<title>MA PROJECTS</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1769AA;--d:#114F82;--t:#E8F2FA;--bg:#F3F7FB;--c:#fff;--x:#0F172A;--m:#64748B;--b:#DBE5F0;--ok:#0F9D58;--no:#D93025;--w:#B06000}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--x);font:600 17px/1.5 Cairo,sans-serif}
+h1,h2,h3{margin:0 0 8px}h1,.br{font-family:Orbitron,Cairo,sans-serif}
+header{background:var(--p);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+header .br{margin-inline-end:auto}
+.logo{width:150px;height:150px;object-fit:contain;display:block;margin:auto}header .logo{width:48px;height:48px;margin:0}
+main{max-width:860px;margin:auto;padding:14px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px;margin-bottom:12px}
+.hero{background:var(--p);color:#fff;text-align:center;border-radius:18px;padding:16px;margin-bottom:12px}
+input,textarea,button{font:inherit;border-radius:10px;border:1px solid var(--b);padding:8px 12px;background:#fff;color:var(--x)}
+input,textarea{width:100%;margin-bottom:8px}
+button{cursor:pointer;font-weight:600}button:focus-visible,input:focus-visible{outline:3px solid #7ab4e0}
+.pri{background:var(--p);border-color:var(--p);color:#fff}.pri:hover{background:var(--d)}
+.on{background:var(--t);border-color:var(--p);color:var(--d)}
+.ok{background:var(--ok);color:#fff}.no{color:var(--no)}.w{color:var(--w)}.g{color:var(--ok)}.m{color:var(--m)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.row>input{flex:1;min-width:120px;margin:0}
+.badge{background:var(--t);color:var(--d);border-radius:99px;padding:1px 10px;font-size:15px}
+.pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;align-items:end;text-align:center}
+.pod .card{margin:0;border-top:5px solid var(--p);overflow-wrap:anywhere}.pod .r1{padding-block:28px;background:var(--t)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:8px;border-bottom:1px solid var(--b);text-align:start}
+dialog{width:min(620px,94vw);max-height:90vh;border:0;border-radius:16px;padding:14px;background:var(--bg)}dialog::backdrop{background:#0f172a99}
+body{background:radial-gradient(ellipse at 20% 10%,#ffffff66 0 8%,transparent 30%),radial-gradient(ellipse at 80% 60%,#ffffff55 0 6%,transparent 28%),linear-gradient(#bfe9f7,#6cc4e4) fixed;min-height:100vh}
+.hero{background:linear-gradient(#1769AA,#114F82)}
+.card{border-top:4px solid #2bb3d9;box-shadow:0 4px 12px #114f8222}
+.board{max-width:620px;margin:auto}.board h2{text-align:center}
+.lb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lb .grow{flex:1;min-width:130px;overflow-wrap:anywhere}.num{min-width:28px;text-align:center}
+.lb.r1{background:#ffe38a}.lb.r2{background:#dfe6ee}.lb.r3{background:#f3c59b}
+.face{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--t);display:inline-grid;place-items:center;flex:none;font-size:26px}
+button,input{min-height:44px;max-width:100%}
+@media(max-width:480px){main{padding:8px}header .br{font-size:15px}}
+.me{padding:12px;max-width:620px;margin-inline:auto}.who{display:flex;align-items:center;justify-content:center;gap:10px}.who h2{margin:0;font-size:1.2rem;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.stats div{background:#ffffff24;border-radius:10px;padding:4px}.stats b{display:block;font-size:1.3rem}.stats span{font-size:.8rem;line-height:1.3;display:block}
+.up{cursor:pointer;text-decoration:underline;font-size:.9rem}
+@media(max-width:360px){.stats{grid-template-columns:repeat(2,1fr)}}
+.quiet{background:none;border:0;opacity:.45;font-size:.8rem;padding-inline:4px}
+select{font:inherit;min-height:44px;border-radius:10px;padding:6px;flex:1}
+[data-theme=dark]{--c:#15253a;--x:#e8f0fa;--m:#9db0c8;--b:#2c4564;--t:#1d3a5c;--d:#cfe4ff}
+[data-theme=dark] body{background:#0b1626}[data-theme=dark] :is(input,select,textarea,button:not(.pri,.ok,.quiet),dialog){background:var(--c);color:var(--x)}
+[data-theme=dark] .lb:is(.r1,.r2,.r3){color:#0F172A}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-wrap:break-word}
+dialog{max-height:90dvh;overflow-y:auto}
+@media(min-width:700px){main{max-width:960px;padding:20px}.board{max-width:760px}}
+@media(max-width:480px){.row>input,.row>select{flex:1 1 100%}header{justify-content:center}.lb .row{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<div id="app"></div><dialog id="dlg"></dialog>
+<script>
+const T={ar:{sub:"شارك في المشروع",coach:"المدرب",parent:"ولي الأمر",pass:"كلمة المرور",login:"تسجيل الدخول",join:"طلب انضمام",name:"اسم الطفل رباعي",pname:"الاسم رباعي",age:"العمر",newpass:"اختر كلمة مرور للدخول لاحقاً",send:"إرسال الطلب",sent:"تم إرسال الطلب إلى المدرب",bad:"بيانات الدخول غير صحيحة",pend:"طلبك قيد المراجعة",rej:"تم رفض الطلب",four:"أكمل كل البيانات، والاسم من 4 أجزاء",dup:"هذا الاسم مسجل أو له طلب قيد المراجعة",out:"خروج",players:"اللاعبون والحضور",board:"لوحة الصدارة",reqs:"طلبات أولياء الأمور",set:"الإعدادات",add:"إضافة لاعب",cat:"الفئة",date:"التاريخ",present:"حاضر",mark:"تسجيل حضور",dates:"تواريخ الحضور المسجلة",profile:"الملف",pt:"نقطة",pts:"النقاط",days:"أيام الحضور",rank:"الترتيب",quick:"نقاط سريعة",custom:"قيمة النقاط (موجبة أو سالبة)",apply:"تطبيق",hist:"سجل الحضور",races:"السباقات والتقدم الشهري",race:"اسم السباق",sec:"الزمن بالثواني",month:"الشهر",addr:"إضافة سباق",fast:"اتحسن",slow:"تراجع",same:"بدون تغيير",first:"أول تسجيل",s:"ث",npub:"ملاحظة ظاهرة لولي الأمر",npri:"ملاحظة خاصة بالمدرب",notes:"ملاحظات المدرب",save:"حفظ",saved:"تم الحفظ",close:"إغلاق",rdate:"تاريخ الطلب",status:"الحالة",pending:"قيد المراجعة",approved:"مقبول",rejected:"مرفوض",ok:"قبول",no:"رفض",cpass:"تغيير كلمة مرور المدرب",logo:"رفع شعار مخصص",deflogo:"استعادة الشعار الأصلي",reset:"مسح كل البيانات",del:"مسح",block:"بلوك",unblock:"فك البلوك",blocked:"محظور",delq:"مسح اللاعب نهائياً؟",came:"حضروا يوم",photo:"إضافة صورة الابن",myrank:"الترتيب على الفريق",sure:"سيتم حذف اللاعبين والطلبات الحالية. متابعة؟",none:"لا توجد بيانات بعد"},
+en:{sub:"Join the Project",coach:"Coach",parent:"Parent",pass:"Password",login:"Log In",join:"Join Request",name:"Child's 4-part full name",pname:"4-part full name",age:"Age",newpass:"Choose a password for future logins",send:"Send request",sent:"Request sent to the coach",bad:"Wrong login details",pend:"Your request is pending",rej:"Your request was rejected",four:"Fill in every field, with a 4-part name",dup:"This name is already registered or pending",out:"Log out",players:"Players & Attendance",board:"Leaderboard",reqs:"Parent Requests",set:"Settings",add:"Add player",cat:"Category",date:"Date",present:"Present",mark:"Mark present",dates:"Saved attendance dates",profile:"Profile",pt:"point",pts:"Points",days:"Attendance days",rank:"Rank",quick:"Quick points",custom:"Points value (positive or negative)",apply:"Apply",hist:"Attendance history",races:"Races & monthly progress",race:"Race name",sec:"Time in seconds",month:"Month",addr:"Add race",fast:"Better",slow:"Worse",same:"Unchanged",first:"First record",s:"s",npub:"Note visible to parent",npri:"Private coach note",notes:"Coach notes",save:"Save",saved:"Saved",close:"Close",rdate:"Request date",status:"Status",pending:"Pending",approved:"Approved",rejected:"Rejected",ok:"Approve",no:"Reject",cpass:"Change coach password",logo:"Upload custom logo",deflogo:"Restore default logo",reset:"Delete all data",del:"Delete",block:"Block",unblock:"Unblock",blocked:"Blocked",delq:"Delete this player permanently?",came:"Attended on",photo:"Add your child's photo",myrank:"Team rank",sure:"Current players and requests will be deleted. Continue?",none:"Nothing here yet"}};
+const LOGO=`<svg class="logo" viewBox="230 240 565 545" role="img" aria-label="MA PROJECTS" fill="none" stroke="#fff" stroke-width="10"><path d="M325 361A214 214 0 0 1 720 522M692 586A214 214 0 0 1 309 412M325 361L430 446L507 380M346 562V443L430 520L512 443V562M609 377L574 469H643ZM536 560L550 527H665L692 586"/><text x="512" y="768" text-anchor="middle" textLength="548" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="none" font-family="Orbitron,sans-serif" font-weight="800" font-size="58">MA PROJECTS</text></svg>`;
+const pl=(id,name,age,cat,points,pass)=>({id,name,age,cat,points,pass,att:[],races:[],pub:"",pri:"",photo:"",blocked:false});
+const demo=()=>({players:[],requests:[]});
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
+let db=read("maDB2",null)||{...demo(),coach:"1234",logo:""},lang=read("maLang","ar");
+let user=null,role="parent",mode="in",tab="players",msg="",day=new Date().toLocaleDateString("en-CA"),open=null;
+const $=id=>document.getElementById(id),t=k=>T[lang][k];
+/* رقم واتساب: أرقام عربية أو إنجليزية، والمصري 01xxxxxxxxx يتحول إلى 201xxxxxxxxx. null = غير صحيح */
+const waNum=v=>{let n=String(v||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"").replace(/^00/,"");if(!n)return null;if(/^01\d{9}$/.test(n))n="2"+n;return /^[1-9]\d{9,14}$/.test(n)?n:null};
+const waBad=()=>alert(lang==="ar"?"اكتب رقم واتساب صحيح":"Enter a valid WhatsApp number");
+const waInp=(id,v="")=>`<input id="${id}" type="tel" required placeholder="${lang==="ar"?"رقم واتساب ولي الأمر (إجباري)":"Parent WhatsApp (required)"}" value="${esc(v)}">`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const norm=s=>s.trim().replace(/\s+/g," ");
+const find=n=>db.players.find(p=>norm(p.name)===norm(n));
+const byId=id=>db.players.find(p=>p.id===id);
+function save(){try{localStorage.setItem("maDB2",JSON.stringify(db))}catch(e){alert("Storage full / الذاكرة ممتلئة")}}
+const logo=()=>db.logo?`<img class="logo" src="${db.logo}" alt="MA PROJECTS">`:LOGO;
+const langBtn=()=>`<span style="display:inline-flex;gap:8px;direction:ltr;white-space:nowrap"><button type="button" data-a="theme">🌓 ${lang==="ar"?"الوضع الليلي":"Dark Mode"}</button><button data-a="lang">${lang==="ar"?"EN":"العربية"}</button></span>`;
+const inp=(id,key,type="text",val="")=>`<input id="${id}" type="${type}" placeholder="${t(key)}" aria-label="${t(key)}" value="${esc(val)}">`;
+const btn=(a,label,v="",cls="")=>`<button type="button" class="${cls}" data-a="${a}" data-v="${v}">${label}</button>`;
+const quick=p=>[1,5,-1].map(n=>btn("pts",`<bdi dir="ltr">${n>0?"+":""}${n}</bdi>`,p.id+":"+n)).join("");
+const unit=n=>`${n} ${t("pt")}`;
+const badges=a=>[...a].sort().reverse().map(d=>`<span class="badge">${d}</span>`).join(" ")||`<span class="m">${t("none")}</span>`;
+
+function loginView(){
+ const c=role==="coach",j=!c&&mode==="join";
+ return `<main style="max-width:440px"><div class="row" style="direction:ltr;justify-content:space-between">${btn("role",t(c?"parent":"coach"),c?"parent":"coach","quiet")}${langBtn()}</div>
+ <div class="hero">${logo()}<div>${t("sub")}</div></div><form class="card" id="f">
+ ${c?`<h3>${t("coach")}</h3>`:""}
+ ${c?"":`<div class="row">${btn("mode",t("login"),"in",j?"":"on")}${btn("mode",t("join"),"join",j?"on":"")}</div>${inp("n","name")}`}
+ ${j?inp("g","age","number")+waInp("wa"):""}${inp("pw",j?"newpass":"pass","password")}
+ <p class="w">${msg?t(msg):""}</p><button class="pri" style="width:100%">${t(j?"send":"login")}</button></form></main>`;
+}
+const ranked=()=>[...db.players].sort((a,b)=>b.points-a.points);
+const face=p=>p.photo?`<img class="face" src="${p.photo}" alt="">`:`<span class="face">🏊</span>`;
+function board(coach){
+ const L=ranked();
+ return `<div class="board"><h2>${t("board")}</h2>${L.map((p,i)=>`<div class="card lb r${i+1}"><b class="num">${["🥇","🥈","🥉"][i]||i+1}</b>${face(p)}<div class="grow"><b>${esc(p.name)}</b><div>${t("age")} ${p.age} | ${t("days")}: ${p.att.length}</div></div><b>${unit(p.points)}</b>${coach?`<div class="row">${quick(p)}${btn("open",t("profile"),p.id)}</div>`:""}</div>`).join("")||`<div class="card m">${t("none")}</div>`}</div>`;
+}
+const manage=p=>btn("block",t(p.blocked?"unblock":"block"),p.id,"w")+btn("del",t("del"),p.id,"no");
+function races(p,edit){
+ const R=[...p.races].sort((a,b)=>a.month.localeCompare(b.month));
+ const rows=R.map((r,i)=>{
+  const prev=R.slice(0,i).reverse().find(x=>norm(x.name).toLowerCase()===norm(r.name).toLowerCase());
+  let c=`<span class="m">${t("first")}</span>`;
+  if(prev){const d=+(r.sec-prev.sec).toFixed(2);c=`<span class="${d<0?"g":d>0?"no":"w"}"><bdi dir="ltr">${r.sec} − ${prev.sec} = ${d>0?"+":""}${d}</bdi> ${d<0?"▲ "+t("fast"):d>0?"▼ "+t("slow"):t("same")}</span>`}
+  return `<tr><td>${r.month}</td><td>${esc(r.name)}</td><td>${r.sec} ${t("s")}</td><td>${c}</td>${edit?`<td>${btn("redit",t("edit"),p.id+":"+p.races.indexOf(r))}${btn("rdel",t("del"),p.id+":"+p.races.indexOf(r),"no")}</td>`:""}</tr>`}).join("");
+ return `<div class="card"><h3>${t("races")}</h3>${edit?`<div class="row">${inp("rn","race")}${inp("rs","sec","number")}${inp("rm","month","month",day.slice(0,7))}${btn("race",t("addr"),p.id,"pri")}</div>`:""}<div class="scroll">${rows?`<table>${rows}</table>`:`<span class="m">${t("none")}</span>`}</div></div>`;
+}
+function coachView(){
+ const n=db.requests.filter(r=>r.status==="pending").length;
+ const nav=`<div class="row">${["players","board","reqs","set"].map(k=>btn("tab",t(k)+(k==="reqs"&&n?` <span class="badge">${n}</span>`:""),k,tab===k?"pri":"")).join("")}</div>`;
+ if(tab==="board")return nav+board(true)+records();
+ if(tab==="reqs")return nav+(db.requests.map(r=>`<div class="card"><b>${esc(r.name)}</b><div>${t("age")}: ${r.age}<br>${t("rdate")}: ${r.date}<br>${t("status")}: <span class="${{pending:"w",approved:"g",rejected:"no"}[r.status]}">${t(r.status)}</span></div>${r.status==="pending"?`<div class="row">${btn("ok",t("ok"),r.id,"ok")}${btn("no",t("no"),r.id,"no")}</div>`:""}</div>`).reverse().join("")||`<div class="card m">${t("none")}</div>`);
+ if(tab==="set")return nav+`<div class="card"><h3>${t("cpass")}</h3>${inp("cp","pass","password")}${btn("cpass",t("save"),"","pri")} <span class="g">${msg?t(msg):""}</span></div><div class="card"><h3>${t("logo")}</h3><input id="lf" type="file" accept="image/*"><div class="hero">${logo()}</div>${btn("deflogo",t("deflogo"))}</div><div class="card">${btn("bak",t("bak"),"","pri")}</div><div class="card">${btn("reset",t("reset"),"","no")}</div>`;
+ const all=[...new Set(db.players.flatMap(p=>p.att))],came=db.players.filter(p=>p.att.includes(day));
+ return nav+`<div class="card"><label>${t("date")}${inp("day","date","date",day)}</label></div>
+ <div class="card"><div class="row">${sel("ageF",[["",t("all")],...[...new Set(db.players.map(p=>p.age))].sort((a,b)=>a-b).map(a=>[a,a])],ageF)}${sel("payF",[["",t("allpay")],["1",t("paid")],["0",t("unpaid")]],payF)}</div><h3>${t("pays")} <bdi>${day.slice(0,7)}</bdi></h3>${[true,false].map(v=>{const L=db.players.filter(p=>paid(p,day.slice(0,7))===v);return `<div><b>${t(v?"paid":"unpaid")} (${L.length})</b>: ${L.map(p=>esc(p.name)).join("، ")}</div>`}).join("")}</div>
+ ${db.players.filter(p=>(!ageF||p.age==ageF)&&(!payF||paid(p,day.slice(0,7))===(payF==="1"))).map(p=>{const a=p.att.includes(day);return `<div class="card"><div class="row">${face(p)}<div><b>${esc(p.name)}</b> ${p.blocked?`<span class="no">${t("blocked")}</span>`:""}<div class="m">${t("age")} ${p.age}، ${esc(p.cat)}، ${unit(p.points)}</div></div></div><div class="row">${btn("att",t(a?"present":"mark")+(a?" ✓":""),p.id,a?"ok":"")}${quick(p)}${btn("open",t("profile"),p.id)}${btn("wsend",lang==="ar"?"تقرير واتساب":"WhatsApp report",p.id)}${btn("pay",t(paid(p,day.slice(0,7))?"paid":"unpaid"),p.id,paid(p,day.slice(0,7))?"ok":"")}${manage(p)}</div></div>`}).join("")}
+ <div class="card"><h3>${t("came")} <bdi>${day}</bdi> (${came.length})</h3>${came.map(p=>`<div>✓ ${esc(p.name)}</div>`).join("")||`<span class="m">${t("none")}</span>`}<hr><div>${t("dates")}:</div><div class="row">${all.sort().reverse().map(d=>btn("day",d,d,d===day?"on":"")).join("")}</div></div>
+ <form class="card" id="add"><h3>${t("add")}</h3>${inp("an","pname")}<div class="row">${inp("ag","age","number")}${inp("ac","cat")}</div>${waInp("qwa")}<button class="pri">${t("add")}</button> <span class="w">${msg?t(msg):""}</span></form>`;
+}
+function parentView(){
+ const p=byId(user);
+ return `<div class="hero me"><div class="who">${face(p)}<h2>${esc(p.name)}</h2></div><div class="stats">${[[t("pts"),p.points],[t("myrank"),`<bdi dir="ltr">${ranked().indexOf(p)+1} / ${db.players.length}</bdi>`],[t("days"),p.att.length],[t("age"),p.age]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join("")}</div><label class="up">📷 ${t("photo")}<input id="ph" type="file" accept="image/*" hidden></label></div>${board(false)}${records()}${rates(p)}${races(p)}<div class="card"><h3>${t("notes")}</h3><div style="white-space:pre-wrap">${esc(p.pub)||t("none")}</div></div>`;
+}
+function modal(){
+ const p=open&&byId(open),d=$("dlg");
+ if(!p){d.open&&d.close();return}
+ const top=d.scrollTop;
+ d.innerHTML=`<div class="row">${btn("close",t("close"))}</div>${face(p)}<h2>${esc(p.name)}</h2><p>${unit(p.points)}</p><div class="row">${manage(p)}</div><div class="card">${inp("en","pname","text",p.name)}${inp("eg","age","number",p.age)}${inp("ec","cat","text",p.cat)}${btn("editp",t("edit"),p.id)}</div>
+ <div class="card"><div class="row">${inp("rv","rate","number",(p.ratings||{})[day]||"")}${btn("rate",t("save"),p.id,"pri")}</div></div>${rates(p)}
+ <div class="card"><h3>${t("plog")}</h3>${tags((p.log||[]).slice().reverse().map(x=>x.d+" : "+(x.n>0?"+":"")+x.n))}</div>
+ <div class="card"><h3>${t("pays")}</h3>${tags(Object.keys(p.paid||{}).filter(m=>p.paid[m]).sort().reverse())}</div>
+ <div class="card"><div class="row">${quick(p)}${btn("pts","+10",p.id+":10")}${btn("pts",'<bdi dir="ltr">-5</bdi>',p.id+":-5")}</div><div class="row">${inp("cv","custom","number")}${btn("custom",t("apply"),p.id,"pri")}</div></div>
+ <div class="card"><h3>${t("hist")}</h3>${badges(p.att)}</div>${races(p,true)}
+ <div class="card">${[["pub","npub"],["pri","npri"]].map(([f,k])=>`<label>${t(k)}<textarea id="${f}" rows="3">${esc(p[f])}</textarea></label>`).join("")}${btn("notes",t("save"),p.id,"pri")}</div>`;
+ if(!d.open)d.showModal();d.scrollTop=top;
+}
+function render(){
+ if(user&&user!=="coach"&&(!byId(user)||byId(user).blocked))user=null;
+ try{localStorage.setItem("maUser",JSON.stringify(user))}catch(e){}
+ document.documentElement.dataset.theme=theme;
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ $("app").innerHTML=!user?loginView():`<header>${logo()}<div class="br">MA PROJECTS<br><small style="font-family:Cairo">${t("sub")}</small></div>${langBtn()}${btn("out",t("out"))}</header><main>${user==="coach"?coachView():parentView()}</main>`;
+ modal();
+}
+Object.assign(T.ar,{all:"كل الأعمار",edit:"تعديل",del1:"مسح السباق؟",paid:"دفع",unpaid:"لم يدفع",allpay:"الكل (الدفع)",pays:"الاشتراكات",rate:"تقييم اليوم من 10",rates:"التقييمات",rec:"سجل الأرقام القياسية",bak:"تنزيل نسخة احتياطية",plog:"سجل النقاط"});
+Object.assign(T.en,{all:"All ages",edit:"Edit",del1:"Delete this race?",paid:"Paid",unpaid:"Not paid",allpay:"All (payment)",pays:"Payments",rate:"Today's rating out of 10",rates:"Ratings",rec:"Club Records",bak:"Download backup",plog:"Points history"});
+let ageF="",payF="",theme=read("maTheme","");
+const paid=(p,m)=>!!(p.paid||{})[m];
+const addPts=(p,n)=>{if(n){p.points+=n;(p.log=p.log||[]).push({d:day,n})}};
+const tags=a=>a.map(x=>`<span class="badge"><bdi>${x}</bdi></span>`).join(" ")||`<span class="m">${t("none")}</span>`;
+const rates=p=>`<div class="card"><h3>${t("rates")}</h3>${tags(Object.entries(p.ratings||{}).sort().reverse().map(([d,v])=>d+": "+v+"/10"))}</div>`;
+const sel=(id,opts,v)=>`<select id="${id}">${opts.map(([k,l])=>`<option value="${esc(k)}" ${k==v?"selected":""}>${esc(l)}</option>`).join("")}</select>`;
+function records(){
+ const best={};db.players.forEach(p=>p.races.forEach(x=>{const k=p.age+"|"+norm(x.name).toLowerCase();if(!best[k]||x.sec<best[k].x.sec)best[k]={p,x}}));
+ const rows=Object.values(best).sort((a,b)=>a.p.age-b.p.age).map(({p,x})=>`<tr><td>${p.age}</td><td>${esc(x.name)}</td><td>${esc(p.name)}</td><td>${x.sec} ${t("s")}</td><td>${x.month}</td></tr>`).join("");
+ return `<div class="card board"><h3>🏆 ${t("rec")}</h3><div class="scroll">${rows?`<table><tr>${["age","race","pname","sec","month"].map(k=>`<th>${t(k)}</th>`).join("")}</tr>${rows}</table>`:t("none")}</div></div>`;
+}
+const A={
+ theme(){theme=theme?"":"dark";localStorage.setItem("maTheme",JSON.stringify(theme))},
+ pay(id){const p=byId(id),m=day.slice(0,7);p.paid=p.paid||{};p.paid[m]=!p.paid[m]},
+ rate(id){const v=+$("rv").value,p=byId(id);if(v>=1&&v<=10){p.ratings=p.ratings||{};p.ratings[day]=v}},
+ editp(id){const p=byId(id),name=norm($("en").value),age=+$("eg").value,old=norm(p.name);
+  if(name.split(" ").length!==4||!age||(find(name)&&find(name)!==p)){alert(t("four"));return}
+  db.requests.forEach(x=>{if(norm(x.name)===old)x.name=name});Object.assign(p,{name,age,cat:norm($("ec").value)})},
+ redit(v){const[id,i]=v.split(":"),x=byId(id).races[i],n=prompt(t("race"),x.name),sc=n&&prompt(t("sec"),x.sec),m=sc&&prompt(t("month"),x.month);if(m&&+sc>0&&/^\d{4}-\d{2}$/.test(m))Object.assign(x,{name:norm(n),sec:+sc,month:m})},
+ rdel(v){const[id,i]=v.split(":");if(confirm(t("del1")))byId(id).races.splice(i,1)},
+ bak(){const d={players:db.players.map(({pass,...p})=>p)},a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:"application/json"}));a.download="ma-backup-"+day+".json";a.click()},
+ lang(){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("maLang",JSON.stringify(lang))}catch(e){}},
+ role(v){role=v;msg=""},mode(v){mode=v;msg=""},tab(v){tab=v;msg=""},
+ out(){user=open=null;role="parent";mode="in";msg="";tab="players"},
+ open(v){open=v},close(){open=null},
+ pts(v){const[id,n]=v.split(":");addPts(byId(id),+n)},
+ custom(id){addPts(byId(id),Math.trunc(+$("cv").value||0))},
+ att(id){const a=byId(id).att,i=a.indexOf(day);i<0?a.push(day):a.splice(i,1)},
+ race(id){const name=norm($("rn").value),sec=+$("rs").value,month=$("rm").value;if(name&&sec>0&&month)byId(id).races.push({name,sec,month})},
+ notes(id){const p=byId(id);p.pub=$("pub").value;p.pri=$("pri").value;alert(t("saved"))},
+ ok(id){const r=db.requests.find(x=>x.id===id);r.status="approved";const p=find(r.name);if(p){p.pass=r.pass;if(r.wa)p.wa=r.wa}else db.players.push({...pl(r.id,r.name,r.age,"",0,r.pass),wa:r.wa||""})},
+ no(id){db.requests.find(x=>x.id===id).status="rejected"},
+ cpass(){if($("cp").value){db.coach=$("cp").value;msg="saved"}},
+ deflogo(){db.logo=""},
+ day(v){day=v},
+ block(id){const p=byId(id);p.blocked=!p.blocked},
+ del(id){if(!confirm(t("delq")))return;const n=norm(byId(id).name);db.players=db.players.filter(p=>p.id!==id);db.requests=db.requests.filter(x=>norm(x.name)!==n);open=null},
+ reset(){if(confirm(t("sure")))Object.assign(db,demo())}
+};
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-a]");if(!b)return;e.preventDefault();
+ const notes=$("pub")&&open&&b.dataset.a!=="notes"&&b.dataset.a!=="close"?[$("pub").value,$("pri").value]:null;
+ A[b.dataset.a](b.dataset.v);save();render();
+ if(notes&&$("pub")){$("pub").value=notes[0];$("pri").value=notes[1]}
+});
+$("dlg").addEventListener("cancel",()=>open=null);
+document.addEventListener("submit",e=>{
+ e.preventDefault();msg="";
+ if(e.target.id==="add"){
+  const name=norm($("an").value),age=+$("ag").value,cat=norm($("ac").value),wa=waNum($("qwa").value);
+  if(wa===null){waBad();return}
+  if(name.split(" ").length!==4||!age||!cat)msg="four";else if(find(name))msg="dup";
+  else db.players.push({...pl(Date.now()+"",name,age,cat,0,""),wa});
+ }else if(role==="coach"){
+  if($("pw").value===db.coach)user="coach";else msg="bad";
+ }else{
+  const name=norm($("n").value),pw=$("pw").value,p=find(name),r=[...db.requests].reverse().find(x=>norm(x.name)===name);
+  if(mode==="join"){
+   const age=+$("g").value,wa=waNum($("wa").value);
+   if(wa===null){waBad();return}
+   if(name.split(" ").length!==4||!age||!pw)msg="four";
+   else if(p?.blocked)msg="blocked";
+   else if(p?.pass||r?.status==="pending")msg="dup";
+   else{db.requests.push({id:Date.now()+"",name,age,pass:pw,wa,date:new Date().toLocaleDateString("en-CA"),status:"pending"});msg="sent";mode="in"}
+  }else if(p?.blocked)msg="blocked";
+  else if(p&&p.pass&&p.pass===pw)user=p.id;
+  else msg=r&&r.pass===pw&&r.status!=="approved"?(r.status==="pending"?"pend":"rej"):"bad";
+ }
+ save();render();
+});
+document.addEventListener("change",e=>{
+ if(e.target.id==="ph"&&e.target.files[0]){
+  const img=new Image(),url=URL.createObjectURL(e.target.files[0]);
+  img.onload=()=>{const c=document.createElement("canvas"),m=Math.min(img.width,img.height);c.width=c.height=240;c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,240,240);byId(user).photo=c.toDataURL("image/jpeg",.8);URL.revokeObjectURL(url);save();render()};
+  img.src=url;
+ }
+ if(e.target.id==="ageF"){ageF=e.target.value;render()}
+ if(e.target.id==="payF"){payF=e.target.value;render()}
+ if(e.target.id==="day"&&e.target.value){day=e.target.value;render()}
+ if(e.target.id==="lf"&&e.target.files[0]){
+  const img=new Image(),url=URL.createObjectURL(e.target.files[0]);
+  img.onload=()=>{const k=Math.min(1,400/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);db.logo=c.toDataURL("image/png");URL.revokeObjectURL(url);save();render()};
+  img.src=url;
+ }
+});
+user=read("maUser",null);
+render();
+</script>
+<script>
+/* ===== Added features (original code above is unchanged) ===== */
+(()=>{
+const L=(a,e)=>lang==="ar"?a:e, today=()=>new Date().toLocaleDateString("en-CA");
+const age=d=>{const b=new Date(d+"T00:00"),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a};
+db.coaches=db.coaches||["كابتن زيزو","كابتن مالك","كابتن محمد"];
+let coach=sessionStorage.getItem("maCoach")||"",month=today().slice(0,7),pid="",showRec=false;
+const link=()=>db.players.forEach(p=>{if(p.dob)Object.defineProperty(p,"age",{get:()=>age(p.dob),set(){},enumerable:false,configurable:true})});
+const card=(h,b)=>`<div class="card"><h3>${h}</h3>${b}</div>`;
+const table=(head,rows)=>rows.length?`<div class="scroll"><table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c??"—")}</td>`).join("")}</tr>`).join("")}</table></div>`:`<span class="m">${t("none")}</span>`;
+/* absence = a day on which any player attended but this one did not */
+const stats=(p,m="")=>{const s=[...new Set(db.players.flatMap(x=>x.att))].filter(d=>d.startsWith(m)),a=s.filter(d=>p.att.includes(d));return{s,a:a.length,x:s.length-a.length,pc:s.length?Math.round(a.length*100/s.length):0}};
+const info=p=>[[L("الاسم","Name"),p.name],[L("تاريخ الميلاد","Date of birth"),p.dob],[t("age"),p.age],[L("الفئة","Category"),p.cat],[t("pts"),p.points],[t("myrank"),ranked().indexOf(p)+1],[L("أيام الحضور","Attended"),stats(p).a],[L("أيام الغياب","Absent"),stats(p).x]];
+const profile=p=>card(L("ملف اللاعب","Player profile"),face(p)+table(["",""],info(p))+btn("recs",L("الأرقام الشخصية","Records"),"","pri"));
+const leader=()=>card(t("board"),ranked().map((p,i)=>`<div class="row"><b>${i+1}</b>${face(p)}<div class="grow"><b>${esc(p.name)}</b> <span class="m">${esc(p.cat)}</span></div><b>${unit(p.points)}</b></div>`).join(""));
+const records2=p=>{const R=[...(p.recs||[])].sort((a,b)=>a.date.localeCompare(b.date)),best={};
+ const rows=R.map(r=>{const k=r.style+r.dist,prev=best[k];if(!prev||r.sec<prev)best[k]=r.sec;return[r.name,r.style,r.dist,r.sec,r.date,!prev?"★":r.sec<prev?"★ "+(r.sec-prev).toFixed(2):"+"+(r.sec-prev).toFixed(2),r.by]});
+ const pb=Object.keys(best).map(k=>R.find(r=>r.style+r.dist===k&&r.sec===best[k])).map(r=>[r.style,r.dist,r.sec,r.date]);
+ return card(L("أفضل رقم شخصي","Personal Best"),table([L("السباحة","Style"),L("المسافة","Distance"),L("الزمن","Time"),L("التاريخ","Date")],pb))+card(L("تطور الأرقام","Record history"),table([L("السباق","Race"),L("السباحة","Style"),L("المسافة","Distance"),L("الزمن","Time"),L("التاريخ","Date"),L("التطور","Progress"),t("coach")],rows))};
+const evRows=(p,f)=>Object.entries(p.evals||{}).filter(([d])=>f(d)).sort().reverse().map(([d,e])=>[d,e.perf,e.commit,e.note,e.pts,e.by]);
+const evTable=rows=>table([L("التاريخ","Date"),L("الأداء","Performance"),L("الالتزام","Commitment"),L("ملاحظات","Notes"),L("النقاط","Points"),t("coach")],rows);
+const monthly=p=>{const ms=[...new Set([...p.att,...p.races.map(r=>r.month),...(p.log||[]).map(x=>x.d),...Object.keys(p.evals||{})].map(d=>d.slice(0,7)))].sort().reverse();
+ return card(L("التقدم الشهري","Monthly progress"),table([L("الشهر","Month"),L("الحضور","Attended"),L("النقاط","Points"),L("السباقات","Races")],ms.map(m=>[m,stats(p,m).a,(p.log||[]).filter(x=>x.d.startsWith(m)).reduce((s,x)=>s+x.n,0),p.races.filter(r=>r.month===m).map(r=>r.name+": "+r.sec+(r.by?" ("+r.by+")":"")).join("، ")])))+card(L("ملاحظات المدرب","Coach notes"),`<p>${esc(p.pub)||t("none")}</p><span class="m">${esc(p.pubBy||"")}</span>`)};
+const byAtt=(p,m)=>[...new Set(Object.entries(p.attBy||{}).filter(([d])=>d.startsWith(m)&&p.att.includes(d)).map(x=>x[1]))].join("، ")||"—";
+const report=p=>{const s=stats(p,month);return[["اسم اللاعب",p.name],["تاريخ الميلاد",p.dob],["العمر",p.age],["الفئة",p.cat],["الشهر",month],["أيام الحضور",s.a],["أيام الغياب",s.x],["نسبة الحضور",s.pc+"%"],["مسجل الحضور",byAtt(p,month)]]};
+/* التقرير الأسبوعي: آخر 7 أيام شاملة اليوم. لا يحتوي على الملاحظة الخاصة بالمدرب */
+const weekly=p=>{const d0=new Date();d0.setDate(d0.getDate()-6);const from=d0.toLocaleDateString("en-CA"),to=today(),in7=d=>d>=from&&d<=to;
+ const s=[...new Set(db.players.flatMap(x=>x.att))].filter(in7),a=s.filter(d=>p.att.includes(d)).length;
+ const pts=(p.log||[]).filter(x=>in7(x.d)).reduce((n,x)=>n+x.n,0);
+ const out=["*MA PROJECTS - التقرير الأسبوعي*","اللاعب: "+p.name,"الفترة: "+from+" إلى "+to,"أيام الحضور: "+a,"أيام الغياب: "+(s.length-a),"نقاط الأسبوع: "+pts,"إجمالي النقاط: "+p.points,"الترتيب: "+(ranked().indexOf(p)+1)+" من "+db.players.length];
+ Object.entries(p.ratings||{}).filter(([d])=>in7(d)).sort().forEach(([d,v])=>out.push("تقييم "+d+": "+v+"/10"));
+ Object.entries(p.evals||{}).filter(([d])=>in7(d)).sort().forEach(([d,e])=>out.push(d+" | الأداء: "+(e.perf||"—")+" | الالتزام: "+(e.commit||"—")+(e.note?" | "+e.note:"")));
+ (p.recs||[]).filter(r=>in7(r.date)).forEach(r=>out.push("رقم جديد: "+r.name+" "+r.style+" "+r.dist+"م - "+r.sec+" ث"));
+ if(p.pub)out.push("ملاحظات المدرب: "+p.pub);
+ return out.join("\n")};
+const coachExtra=()=>{const p=byId(pid)||db.players[0];
+ return `<form class="card" id="np"><h3>${L("إضافة لاعب جديد","Add New Player")}</h3>${inp("nn","pname")}<label>${L("تاريخ الميلاد","Date of birth")}<input id="nd" type="date" max="${today()}" required></label>${waInp("nwa")}<label>${t("photo")}<input id="nf" type="file" accept="image/*"></label><input id="nc" placeholder="${L("الفئة","Category")}" required><input id="nu" placeholder="${L("اسم المستخدم","Username")}" required><input id="nw" type="password" placeholder="${t("pass")}" required><button class="pri">${t("add")}</button></form>`+
+ (p?card(L("تقرير الحضور الشهري","Monthly Attendance Report"),`${sel("rp",db.players.map(x=>[x.id,x.name]),p.id)}<input id="rmon" type="month" value="${month}">${table(["",""],report(p))}${btn("pdf","Export PDF",p.id,"pri")}`):"")};
+const coachDlg=p=>{const e=(p.evals||{})[day]||{},f=(id,a,en,type="text",v="")=>`<input id="${id}" type="${type}" placeholder="${L(a,en)}" value="${esc(v)}">`;
+ return card(L("واتساب ولي الأمر","Parent WhatsApp"),waInp("pwa",p.wa||"")+btn("wsave",t("save"),p.id,"pri")+btn("wsend",L("إرسال التقرير الأسبوعي","Send weekly report"),p.id,"ok"))+
+ card(L("تقييم اليوم","Evaluation")+" "+day,f("ep","الأداء","Performance","text",e.perf||"")+f("ec2","الالتزام","Commitment","text",e.commit||"")+f("en2","ملاحظات","Notes","text",e.note||"")+f("ept","نقاط اليوم","Daily points","number",e.pts??"")+btn("ev",t("save"),p.id,"pri"))+
+ card(L("رقم قياسي جديد","New record"),f("cn","السباق","Race")+f("cs","نوع السباحة","Style")+f("cd","المسافة (م)","Distance (m)","number")+f("ct","الزمن (ث)","Time (s)","number")+f("cw","التاريخ","Date","date",day)+btn("rec",t("save"),p.id,"pri"))+
+ card(L("تاريخ الميلاد","Date of birth"),`<input id="dob" type="date" max="${today()}" value="${p.dob||""}">`+btn("dob",t("save"),p.id,"pri"))+evTable(evRows(p,()=>true))+records2(p)};
+/* wrap existing actions to record the coach */
+const wrap=(k,after)=>{const o=A[k];A[k]=v=>{const r=o(v);after(v);return r}};
+wrap("att",id=>{const p=byId(id);(p.attBy=p.attBy||{})[day]=coach});
+wrap("notes",id=>{const p=byId(id);p.pubBy=coach});
+wrap("rate",id=>{const p=byId(id);(p.rateBy=p.rateBy||{})[day]=coach});
+const oRace=A.race;A.race=id=>{const R=byId(id).races,n=R.length;oRace(id);if(R.length>n)R[n].by=coach};
+const oEdit=A.redit;A.redit=v=>{oEdit(v);const[id,i]=v.split(":");byId(id).races[i].by=coach};
+wrap("out",()=>{coach="";showRec=false;sessionStorage.removeItem("maCoach")});
+Object.assign(A,{
+ coach(n){coach=n;sessionStorage.setItem("maCoach",n)},
+ switch(){coach="";sessionStorage.removeItem("maCoach")},
+ addcoach(){const n=norm($("newc").value);if(n&&!db.coaches.includes(n))db.coaches.push(n)},
+ recs(){showRec=!showRec},
+ ev(id){const p=byId(id);(p.evals=p.evals||{})[day]={perf:$("ep").value,commit:$("ec2").value,note:$("en2").value,pts:+$("ept").value,by:coach}},
+ rec(id){const p=byId(id),r={name:norm($("cn").value),style:norm($("cs").value),dist:+$("cd").value,sec:+$("ct").value,date:$("cw").value,by:coach};if(r.name&&r.style&&r.dist>0&&r.sec>0&&r.date&&r.date<=today())(p.recs=p.recs||[]).push(r);else alert(t("four"))},
+ dob(id){const v=$("dob").value;if(v&&v<=today()){byId(id).dob=v;link()}},
+ pdf(id){pdf(byId(id))},
+ wsave(id){const n=waNum($("pwa").value);if(n===null)return waBad();byId(id).wa=n;alert(t("saved"))},
+ wsend(id){const p=byId(id);if(!p.wa)return alert(L("سجل رقم الواتساب من ملف اللاعب أولاً","Add the WhatsApp number in the player profile first"));window.open("https://wa.me/"+p.wa+"?text="+encodeURIComponent(weekly(p)),"_blank")}
+});
+const load=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+async function pdf(p){const el=document.createElement("div");
+ try{await load("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");await load("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+ const tb=(h,r)=>`<table style="width:100%;border-collapse:collapse;margin-bottom:16px">${[h,...r].map(x=>`<tr>${x.map(c=>`<td style="border:1px solid #999;padding:6px">${esc(c??"—")}</td>`).join("")}</tr>`).join("")}</table>`;
+ el.dir="rtl";el.lang="ar";el.style.cssText="position:fixed;left:-10000px;top:0;width:760px;padding:32px;background:#fff;color:#000;font:15px Cairo,Tahoma,sans-serif";
+ el.innerHTML=`<h1>MA PROJECTS</h1><h2>تقرير الحضور الشهري</h2><p>المدرب معد التقرير: ${esc(coach)}<br>تاريخ الإصدار: ${today()}</p>${tb(["البيان","القيمة"],report(p))}<h3>التقييمات</h3>${tb(["التاريخ","الأداء","الالتزام","ملاحظات","النقاط","المدرب"],evRows(p,d=>d.startsWith(month)))}${tb(["التاريخ","التقييم من 10","المدرب"],Object.entries(p.ratings||{}).filter(([d])=>d.startsWith(month)).map(([d,v])=>[d,v,(p.rateBy||{})[d]]))}<h3>ملاحظات المدرب</h3><p>${esc(p.pub||"—")} ${esc(p.pubBy?"("+p.pubBy+")":"")}</p>`;
+ document.body.append(el);await document.fonts.ready;
+ const c=await html2canvas(el,{scale:2}),doc=new jspdf.jsPDF("p","mm","a4"),h=c.height*190/c.width,img=c.toDataURL("image/jpeg",.92);
+ for(let y=0,i=0;y<h;y+=277,i++){if(i)doc.addPage();doc.addImage(img,"JPEG",10,10-y,190,h);doc.setFillColor(255,255,255);doc.rect(0,0,210,10,"F");doc.rect(0,287,210,10,"F")}
+ doc.save(`report-${p.id}-${month}.pdf`)}catch(e){alert(L("تعذر إنشاء الملف، تحقق من الإنترنت","Could not create the PDF. Check your connection."))}finally{el.remove()}}
+const base=render;
+render=function(){link();base();if(!user)return;const main=document.querySelector("#app main");
+ if(user==="coach"){
+  if(!coach){main.innerHTML=card(L("اختر المدرب","Choose coach"),`<div class="row">${db.coaches.map(n=>btn("coach",esc(n),esc(n),"pri")).join("")}</div><input id="newc" placeholder="${L("اسم المدرب","Coach name")}">${btn("addcoach",L("إضافة مدرب","Add Coach"))}`);return}
+  main.insertAdjacentHTML("afterbegin",`<div class="row"><b>${esc(coach)}</b>${btn("switch",L("تغيير المدرب","Switch coach"))}</div>`);
+  if(tab==="players")main.insertAdjacentHTML("beforeend",coachExtra());
+  const p=open&&byId(open);if(p)$("dlg").insertAdjacentHTML("beforeend",coachDlg(p));
+ }else{const p=byId(user);main.insertAdjacentHTML("afterbegin",profile(p)+leader()+(showRec?records2(p):"")+card("Today's Evaluations",evTable(evRows(p,d=>d===today())))+card(L("التقييمات السابقة","Previous evaluations"),evTable(evRows(p,d=>d<today())))+monthly(p))}
+};
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+const shrink=f=>new Promise(ok=>{if(!f)return ok("");const i=new Image();i.onload=()=>{const c=document.createElement("canvas"),m=Math.min(i.width,i.height);c.width=c.height=240;c.getContext("2d").drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,240,240);ok(c.toDataURL("image/jpeg",.8))};i.onerror=()=>ok("");i.src=URL.createObjectURL(f)});
+window.addEventListener("submit",async e=>{
+ if(e.target.id==="np"){e.preventDefault();e.stopImmediatePropagation();
+  const name=norm($("nn").value),dob=$("nd").value,u=norm($("nu").value),pw=$("nw").value,cat=norm($("nc").value),file=$("nf").files[0],wa=waNum($("nwa").value);
+  if(wa===null)return waBad();
+  if(name.split(" ").length!==4||!dob||dob>today()||!u||!pw||!cat)return alert(t("four"));
+  if(find(name)||db.players.some(p=>p.user===u))return alert(t("dup"));
+  const p=pl(Date.now()+"",name,0,cat,0,"");Object.assign(p,{wa,dob,user:u,hash:await hash(p.id+pw),createdBy:coach,photo:await shrink(file)});delete p.age;db.players.push(p);link();save();render();return}
+ if(e.target.id==="f"&&role==="parent"&&mode==="join"&&find($("n").value)?.hash){e.preventDefault();e.stopImmediatePropagation();msg="dup";render();return}
+ if(e.target.id==="f"&&role==="parent"&&mode==="in"){const v=norm($("n").value),p=db.players.find(x=>x.hash&&(x.user===v||norm(x.name)===v));if(!p)return;
+  e.preventDefault();e.stopImmediatePropagation();const ok=await hash(p.id+$("pw").value)===p.hash;
+  if(ok&&!p.blocked)user=p.id;else msg=p.blocked?"blocked":"bad";save();render()}
+},true);
+document.addEventListener("change",e=>{if(e.target.id==="rp"){pid=e.target.value;render()}if(e.target.id==="rmon"&&e.target.value){month=e.target.value;render()}});
+save();render();
+})();
+</script>
+<style>
+/* pool theme */
+header{background:linear-gradient(120deg,#114F82,#1769AA 55%,#1c9ac4);position:relative;padding-bottom:18px}
+header::after{content:"";position:absolute;inset:auto 0 0;height:9px;background:radial-gradient(circle,#fff 0 3px,transparent 4px) 0 0/54px 9px,repeating-linear-gradient(90deg,#e5484d 0 54px,#ffd23f 54px 108px,#1769AA 108px 162px)}
+.card{transition:transform .15s}.card:active{transform:scale(.995)}
+button{border-radius:99px;transition:transform .12s}button:active{transform:scale(.94)}
+.pool-sea{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.pool-sea i{position:absolute;bottom:-40px;border-radius:50%;border:2px solid #ffffffb0;background:#ffffff30;animation:rise linear infinite}
+.pool-sea svg{position:absolute;bottom:0;left:0;width:200%;height:90px;animation:wave 11s linear infinite}
+.pool-sea svg+svg{height:65px;animation-duration:7s;animation-direction:reverse}
+@keyframes rise{to{transform:translateY(-110vh) translateX(24px)}}@keyframes wave{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.pool-sea i,.pool-sea svg{animation:none}.pool-sea i{display:none}}
+</style>
+<script>
+(()=>{
+const mk=(tag,cls,html="")=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;document.body.append(e);return e};
+const wave=o=>`<svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path fill="#1769AA" opacity="${o}" d="M0 40Q150 0 300 40T600 40T900 40T1200 40V90H0Z"/></svg>`;
+const sea=mk("div","pool-sea",wave(.3)+wave(.4));
+for(let n=0;n<14;n++){const b=document.createElement("i"),s=8+Math.random()*22;b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*15}s`;sea.append(b)}
+})();
+</script>
+</body>
+</html>
