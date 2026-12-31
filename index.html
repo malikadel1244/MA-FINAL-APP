@@ -143,7 +143,7 @@ function render(){
  try{localStorage.setItem("maUser",JSON.stringify(user))}catch(e){}
  document.documentElement.dataset.theme=theme;
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- $("app").innerHTML=!user?loginView():`<header>${logo()}<div class="br">MA PROJECTS<br><small style="font-family:Cairo">${t("sub")}</small></div>${langBtn()}${btn("out",t("out"))}</header><main>${user==="coach"?coachView():parentView()}</main>`;
+ $("app").innerHTML=!user?loginView():`<header>${logo().replace("230 240 565 545","283 271 458 458")}<div class="br">MA PROJECTS<br><small style="font-family:Cairo">${t("sub")}</small></div>${langBtn()}${btn("out",t("out"))}</header><main>${user==="coach"?coachView():parentView()}</main>`;
  modal();
 }
 Object.assign(T.ar,{all:"كل الأعمار",edit:"تعديل",del1:"مسح السباق؟",paid:"دفع",unpaid:"لم يدفع",allpay:"الكل (الدفع)",pays:"الاشتراكات",rate:"تقييم اليوم من 10",rates:"التقييمات",rec:"سجل الأرقام القياسية",bak:"تنزيل نسخة احتياطية",plog:"سجل النقاط"});
@@ -338,6 +338,7 @@ save();render();
 </script>
 <style>
 /* pool theme */
+header .logo text{display:none}
 header{background:linear-gradient(120deg,#114F82,#1769AA 55%,#1c9ac4);position:relative;padding-bottom:18px}
 header::after{content:"";position:absolute;inset:auto 0 0;height:9px;background:radial-gradient(circle,#fff 0 3px,transparent 4px) 0 0/54px 9px,repeating-linear-gradient(90deg,#e5484d 0 54px,#ffd23f 54px 108px,#1769AA 108px 162px)}
 .card{transition:transform .15s}.card:active{transform:scale(.995)}
@@ -355,6 +356,60 @@ const mk=(tag,cls,html="")=>{const e=document.createElement(tag);e.className=cls
 const wave=o=>`<svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path fill="#1769AA" opacity="${o}" d="M0 40Q150 0 300 40T600 40T900 40T1200 40V90H0Z"/></svg>`;
 const sea=mk("div","pool-sea",wave(.3)+wave(.4));
 for(let n=0;n<14;n++){const b=document.createElement("i"),s=8+Math.random()*22;b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*15}s`;sea.append(b)}
+})();
+</script>
+<script>
+/* مزامنة مع السيرفر */
+(()=>{
+let token=localStorage.getItem("maToken")||"",version=0,last="",busy=false,queued=false;
+const api=async body=>{const r=await fetch("api/db",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw 0;return r.json()};
+const offline=()=>alert(lang==="ar"?"مفيش اتصال بالسيرفر، آخر تعديل لسه ما اتحفظش":"Cannot reach the server, the last change is not saved yet");
+const local=save;
+const put=o=>{version=o.version;if(o.token){token=o.token;localStorage.setItem("maToken",token)}db=o.data;last=JSON.stringify(db);local()};
+const redraw=()=>{if(!open&&!document.activeElement.matches("input,textarea,select"))render()};
+async function push(){
+  if(busy){queued=true;return}
+  if(!token)return;
+  const now=JSON.stringify(db);if(now===last)return;
+  busy=true;
+  try{
+    if(user==="coach"){
+      const o=await api({a:"save",token,version,data:db});
+      if(o.out)logout();
+      else if(o.conflict){put(o);render();alert(lang==="ar"?"حد تاني عدّل البيانات. حدّثتها، اعمل آخر خطوة تاني":"Data changed elsewhere. Please repeat your last step")}
+      else{version=o.version;token=o.token;localStorage.setItem("maToken",token);last=now}
+    }else if(user){
+      const me=byId(user);if(me&&me.photo){const o=await api({a:"photo",token,photo:me.photo});if(o.data){put(o);redraw()}}
+    }
+  }catch(e){offline()}
+  busy=false;if(queued){queued=false;push()}
+}
+save=()=>{local();push()};
+function logout(){token="";localStorage.removeItem("maToken");user=null;db.players=[];db.requests=[];last="";local();render()}
+async function pull(){
+  if(busy)return;
+  if(token&&JSON.stringify(db)!==last&&last)return push();
+  try{
+    const o=await api({a:"pull",token});
+    if(busy)return;
+    if(o.out){db.logo=o.logo||"";if(user)logout();else{local();redraw()}return}
+    const changed=JSON.stringify(o.data)!==last;put(o);user=o.user;if(changed)redraw();
+  }catch(e){}
+}
+const out=A.out;A.out=v=>{out(v);logout()};
+window.addEventListener("submit",async e=>{
+  if(e.target.id!=="f")return;
+  e.preventDefault();e.stopImmediatePropagation();msg="";
+  const pw=$("pw").value;let body;
+  if(role==="coach")body={a:"coach",pw};
+  else if(mode==="join"){const wa=waNum($("wa").value);if(wa===null)return waBad();body={a:"join",name:$("n").value,age:$("g").value,pw,wa}}
+  else body={a:"parent",name:$("n").value,pw};
+  try{const o=await api(body);if(o.data){put(o);user=o.user}else{msg=o.msg;if(msg==="sent")mode="in"}}catch(x){return offline()}
+  render();
+},true);
+if(!token&&user){user=null;render()}
+pull();setInterval(()=>{if(!document.hidden)pull()},20000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
 })();
 </script>
 </body>
