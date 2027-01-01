@@ -5,6 +5,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MA PROJECTS">
 <title>MA PROJECTS</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
@@ -57,8 +59,8 @@ dialog{max-height:90dvh;overflow-y:auto}
 <body>
 <div id="app"></div><dialog id="dlg"></dialog>
 <script>
-const T={ar:{sub:"شارك في المشروع",coach:"المدرب",parent:"ولي الأمر",pass:"كلمة المرور",login:"تسجيل الدخول",join:"طلب انضمام",name:"اسم الطفل رباعي",pname:"الاسم رباعي",age:"العمر",newpass:"اختر كلمة مرور للدخول لاحقاً",send:"إرسال الطلب",sent:"تم إرسال الطلب إلى المدرب",bad:"بيانات الدخول غير صحيحة",pend:"طلبك قيد المراجعة",rej:"تم رفض الطلب",four:"أكمل كل البيانات، والاسم من 4 أجزاء",dup:"هذا الاسم مسجل أو له طلب قيد المراجعة",out:"خروج",players:"اللاعبون والحضور",board:"لوحة الصدارة",reqs:"طلبات أولياء الأمور",set:"الإعدادات",add:"إضافة لاعب",cat:"الفئة",date:"التاريخ",present:"حاضر",mark:"تسجيل حضور",dates:"تواريخ الحضور المسجلة",profile:"الملف",pt:"نقطة",pts:"النقاط",days:"أيام الحضور",rank:"الترتيب",quick:"نقاط سريعة",custom:"قيمة النقاط (موجبة أو سالبة)",apply:"تطبيق",hist:"سجل الحضور",races:"السباقات والتقدم الشهري",race:"اسم السباق",sec:"الزمن بالثواني",month:"الشهر",addr:"إضافة سباق",fast:"اتحسن",slow:"تراجع",same:"بدون تغيير",first:"أول تسجيل",s:"ث",npub:"ملاحظة ظاهرة لولي الأمر",npri:"ملاحظة خاصة بالمدرب",notes:"ملاحظات المدرب",save:"حفظ",saved:"تم الحفظ",close:"إغلاق",rdate:"تاريخ الطلب",status:"الحالة",pending:"قيد المراجعة",approved:"مقبول",rejected:"مرفوض",ok:"قبول",no:"رفض",cpass:"تغيير كلمة مرور المدرب",logo:"رفع شعار مخصص",deflogo:"استعادة الشعار الأصلي",reset:"مسح كل البيانات",del:"مسح",block:"بلوك",unblock:"فك البلوك",blocked:"محظور",delq:"مسح اللاعب نهائياً؟",came:"حضروا يوم",photo:"إضافة صورة الابن",myrank:"الترتيب على الفريق",sure:"سيتم حذف اللاعبين والطلبات الحالية. متابعة؟",none:"لا توجد بيانات بعد"},
-en:{sub:"Join the Project",coach:"Coach",parent:"Parent",pass:"Password",login:"Log In",join:"Join Request",name:"Child's 4-part full name",pname:"4-part full name",age:"Age",newpass:"Choose a password for future logins",send:"Send request",sent:"Request sent to the coach",bad:"Wrong login details",pend:"Your request is pending",rej:"Your request was rejected",four:"Fill in every field, with a 4-part name",dup:"This name is already registered or pending",out:"Log out",players:"Players & Attendance",board:"Leaderboard",reqs:"Parent Requests",set:"Settings",add:"Add player",cat:"Category",date:"Date",present:"Present",mark:"Mark present",dates:"Saved attendance dates",profile:"Profile",pt:"point",pts:"Points",days:"Attendance days",rank:"Rank",quick:"Quick points",custom:"Points value (positive or negative)",apply:"Apply",hist:"Attendance history",races:"Races & monthly progress",race:"Race name",sec:"Time in seconds",month:"Month",addr:"Add race",fast:"Better",slow:"Worse",same:"Unchanged",first:"First record",s:"s",npub:"Note visible to parent",npri:"Private coach note",notes:"Coach notes",save:"Save",saved:"Saved",close:"Close",rdate:"Request date",status:"Status",pending:"Pending",approved:"Approved",rejected:"Rejected",ok:"Approve",no:"Reject",cpass:"Change coach password",logo:"Upload custom logo",deflogo:"Restore default logo",reset:"Delete all data",del:"Delete",block:"Block",unblock:"Unblock",blocked:"Blocked",delq:"Delete this player permanently?",came:"Attended on",photo:"Add your child's photo",myrank:"Team rank",sure:"Current players and requests will be deleted. Continue?",none:"Nothing here yet"}};
+const T={ar:{sub:"شارك في المشروع",coach:"المدرب",parent:"ولي الأمر",pass:"كلمة المرور",login:"تسجيل الدخول",join:"طلب انضمام",name:"اليوزر نيم",uname:"اليوزر نيم (للدخول)",pname:"النيك نيم (بيظهر في الترتيب)",age:"مواليد",newpass:"اختر كلمة مرور لتسجيل الدخول",send:"إرسال الطلب",sent:"تم إرسال الطلب إلى المدرب",bad:"بيانات الدخول غير صحيحة",pend:"طلبك قيد المراجعة",rej:"تم رفض الطلب",four:"أكمل كل البيانات. اليوزر نيم من 3 لـ 20، حروف أو أرقام أو مسافات",dup:"اليوزر ده مسجل أو له طلب قيد المراجعة",out:"خروج",players:"اللاعبون والحضور",board:"لوحة الصدارة",reqs:"طلبات أولياء الأمور",set:"الإعدادات",add:"إضافة لاعب",cat:"الفئة",date:"التاريخ",present:"حاضر",mark:"تسجيل حضور",dates:"تواريخ الحضور المسجلة",profile:"الملف",pt:"نقطة",pts:"النقاط",days:"أيام الحضور",rank:"الترتيب",quick:"نقاط سريعة",custom:"قيمة النقاط (موجبة أو سالبة)",apply:"تطبيق",hist:"سجل الحضور",races:"السباقات والتقدم الشهري",race:"اسم السباق",sec:"الزمن بالثواني",month:"الشهر",addr:"إضافة سباق",fast:"اتحسن",slow:"تراجع",same:"بدون تغيير",first:"أول تسجيل",s:"ث",npub:"ملاحظة ظاهرة لولي الأمر",npri:"ملاحظة خاصة بالمدرب",notes:"ملاحظات المدرب",save:"حفظ",saved:"تم الحفظ",close:"إغلاق",rdate:"تاريخ الطلب",status:"الحالة",pending:"قيد المراجعة",approved:"مقبول",rejected:"مرفوض",ok:"قبول",no:"رفض",cpass:"تغيير كلمة مرور المدرب",logo:"رفع شعار مخصص",deflogo:"استعادة الشعار الأصلي",reset:"مسح كل البيانات",del:"مسح",block:"بلوك",unblock:"فك البلوك",blocked:"محظور",delq:"مسح اللاعب نهائياً؟",came:"حضروا يوم",photo:"إضافة صورة الابن",myrank:"الترتيب على الفريق",sure:"سيتم حذف اللاعبين والطلبات الحالية. متابعة؟",none:"لا توجد بيانات بعد"},
+en:{sub:"Join the Project",coach:"Coach",parent:"Parent",pass:"Password",login:"Log In",join:"Join Request",name:"Username",uname:"Username (for login)",pname:"Nickname (shown on the leaderboard)",age:"Born",newpass:"Choose a password for future logins",send:"Send request",sent:"Request sent to the coach",bad:"Wrong login details",pend:"Your request is pending",rej:"Your request was rejected",four:"Fill in every field. Username: 3 to 20 letters, numbers or spaces",dup:"This username is already registered or pending",out:"Log out",players:"Players & Attendance",board:"Leaderboard",reqs:"Parent Requests",set:"Settings",add:"Add player",cat:"Category",date:"Date",present:"Present",mark:"Mark present",dates:"Saved attendance dates",profile:"Profile",pt:"point",pts:"Points",days:"Attendance days",rank:"Rank",quick:"Quick points",custom:"Points value (positive or negative)",apply:"Apply",hist:"Attendance history",races:"Races & monthly progress",race:"Race name",sec:"Time in seconds",month:"Month",addr:"Add race",fast:"Better",slow:"Worse",same:"Unchanged",first:"First record",s:"s",npub:"Note visible to parent",npri:"Private coach note",notes:"Coach notes",save:"Save",saved:"Saved",close:"Close",rdate:"Request date",status:"Status",pending:"Pending",approved:"Approved",rejected:"Rejected",ok:"Approve",no:"Reject",cpass:"Change coach password",logo:"Upload custom logo",deflogo:"Restore default logo",reset:"Delete all data",del:"Delete",block:"Block",unblock:"Unblock",blocked:"Blocked",delq:"Delete this player permanently?",came:"Attended on",photo:"Add your child's photo",myrank:"Team rank",sure:"Current players and requests will be deleted. Continue?",none:"Nothing here yet"}};
 const LOGO=`<svg class="logo" viewBox="230 240 565 545" role="img" aria-label="MA PROJECTS" fill="none" stroke="#fff" stroke-width="10"><path d="M325 361A214 214 0 0 1 720 522M692 586A214 214 0 0 1 309 412M325 361L430 446L507 380M346 562V443L430 520L512 443V562M609 377L574 469H643ZM536 560L550 527H665L692 586"/><text x="512" y="768" text-anchor="middle" textLength="548" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="none" font-family="Orbitron,sans-serif" font-weight="800" font-size="58">MA PROJECTS</text></svg>`;
 const pl=(id,name,age,cat,points,pass)=>({id,name,age,cat,points,pass,att:[],races:[],pub:"",pri:"",photo:"",blocked:false});
 const demo=()=>({players:[],requests:[]});
@@ -71,6 +73,8 @@ const waNum=v=>{let n=String(v||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩"
 const waBad=()=>alert(lang==="ar"?"اكتب رقم واتساب صحيح":"Enter a valid WhatsApp number");
 const waInp=(id,v="")=>`<input id="${id}" type="tel" required placeholder="${lang==="ar"?"رقم واتساب ولي الأمر (إجباري)":"Parent WhatsApp (required)"}" value="${esc(v)}">`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const yr=a=>new Date().getFullYear()-a;
+const toAge=v=>{const a=yr(+v);return a>=2&&a<=80?a:0};
 const norm=s=>s.trim().replace(/\s+/g," ");
 const find=n=>db.players.find(p=>norm(p.name)===norm(n));
 const byId=id=>db.players.find(p=>p.id===id);
@@ -88,7 +92,7 @@ function loginView(){
  return `<main style="max-width:440px"><div class="row" style="direction:ltr;justify-content:space-between">${btn("role",t(c?"parent":"coach"),c?"parent":"coach","quiet")}${langBtn()}</div>
  <div class="hero">${logo()}<div>${t("sub")}</div></div><form class="card" id="f">
  ${c?`<h3>${t("coach")}</h3>`:""}
- ${c?"":`<div class="row">${btn("mode",t("login"),"in",j?"":"on")}${btn("mode",t("join"),"join",j?"on":"")}</div>${inp("n","name")}`}
+ ${c?"":`<div class="row">${btn("mode",t("login"),"in",j?"":"on")}${btn("mode",t("join"),"join",j?"on":"")}</div>${inp("n","name")}${j?inp("nk","pname"):""}`}
  ${j?inp("g","age","number")+waInp("wa"):""}${inp("pw",j?"newpass":"pass","password")}
  <p class="w">${msg?t(msg):""}</p><button class="pri" style="width:100%">${t(j?"send":"login")}</button></form></main>`;
 }
@@ -96,7 +100,7 @@ const ranked=()=>[...db.players].sort((a,b)=>b.points-a.points);
 const face=p=>p.photo?`<img class="face" src="${p.photo}" alt="">`:`<span class="face">🏊</span>`;
 function board(coach){
  const L=ranked();
- return `<div class="board"><h2>${t("board")}</h2>${L.map((p,i)=>`<div class="card lb r${i+1}"><b class="num">${["🥇","🥈","🥉"][i]||i+1}</b>${face(p)}<div class="grow"><b>${esc(p.name)}</b><div>${t("age")} ${p.age} | ${t("days")}: ${p.att.length}</div></div><b>${unit(p.points)}</b>${coach?`<div class="row">${quick(p)}${btn("open",t("profile"),p.id)}</div>`:""}</div>`).join("")||`<div class="card m">${t("none")}</div>`}</div>`;
+ return `<div class="board"><h2>${t("board")}</h2>${L.map((p,i)=>`<div class="card lb r${i+1}"><b class="num">${["🥇","🥈","🥉"][i]||i+1}</b>${face(p)}<div class="grow"><b>${esc(p.name)}</b><div>${t("age")} ${yr(p.age)} | ${t("days")}: ${p.att.length}</div></div><b>${unit(p.points)}</b>${coach?`<div class="row">${quick(p)}${btn("open",t("profile"),p.id)}</div>`:""}</div>`).join("")||`<div class="card m">${t("none")}</div>`}</div>`;
 }
 const manage=p=>btn("block",t(p.blocked?"unblock":"block"),p.id,"w")+btn("del",t("del"),p.id,"no");
 function races(p,edit){
@@ -110,26 +114,28 @@ function races(p,edit){
 }
 function coachView(){
  const n=db.requests.filter(r=>r.status==="pending").length;
- const nav=`<div class="row">${["players","board","reqs","set"].map(k=>btn("tab",t(k)+(k==="reqs"&&n?` <span class="badge">${n}</span>`:""),k,tab===k?"pri":"")).join("")}</div>`;
+ const nav=`<div class="row">${["players","board","reqs","set","rules"].map(k=>btn("tab",t(k)+(k==="reqs"&&n?` <span class="badge">${n}</span>`:""),k,tab===k?"pri":"")).join("")}</div>`;
  if(tab==="board")return nav+board(true)+records();
- if(tab==="reqs")return nav+(db.requests.map(r=>`<div class="card"><b>${esc(r.name)}</b><div>${t("age")}: ${r.age}<br>${t("rdate")}: ${r.date}<br>${t("status")}: <span class="${{pending:"w",approved:"g",rejected:"no"}[r.status]}">${t(r.status)}</span></div>${r.status==="pending"?`<div class="row">${btn("ok",t("ok"),r.id,"ok")}${btn("no",t("no"),r.id,"no")}</div>`:""}</div>`).reverse().join("")||`<div class="card m">${t("none")}</div>`);
+ if(tab==="rules"){const rows=[["🤝","أخلاق ومعاملة كويسة","10 نقط"],["⏱️","كسر رقمه الشخصي","5 نقط"],["⏰","جه في ميعاده","3 نقط"],["💪","مجهود والتزام في التمرين","3 نقط"],["🍫","<small class=\"m\">(بهزار والله، أنا عامل دايت)</small><br>شوكولاتة للكابتن","نقطتين"]];
+  return nav+`<div class="card" dir="rtl"><h3>النقط بتتحسب على أساس إيه؟</h3>${rows.map(([i,k,v])=>`<div class="rule"><span>${i}</span><span>${k}</span><b>${v}</b></div>`).join("")}</div><div class="card" dir="rtl"><h3>قاعدة التأخير</h3><p>كل 5 دقايق تأخير بتنقص نقطة من نقط الميعاد.</p>${[["أقل من 5 دقايق","3 نقط"],["من 5 لأقل من 10","نقطتين"],["من 10 لأقل من 15","نقطة"],["15 دقيقة أو أكتر","صفر"]].map(([k,v])=>`<div class="rule"><span>${k}</span><b>${v}</b></div>`).join("")}<p class="m">مفيش نقط على الحضور، ومفيش خصم على الغياب.</p></div>`}
+ if(tab==="reqs")return nav+(db.requests.map(r=>`<div class="card"><b>${esc(r.name)}</b> <span class="m">@${esc(r.user||"")}</span><div>${t("age")}: ${r.dob?r.dob.slice(0,4):yr(r.age)}<br>${t("rdate")}: ${r.date}<br>${t("status")}: <span class="${{pending:"w",approved:"g",rejected:"no"}[r.status]}">${t(r.status)}</span></div>${r.status==="pending"?`<div class="row">${btn("ok",t("ok"),r.id,"ok")}${btn("no",t("no"),r.id,"no")}</div>`:""}</div>`).reverse().join("")||`<div class="card m">${t("none")}</div>`);
  if(tab==="set")return nav+`<div class="card"><h3>${t("cpass")}</h3>${inp("cp","pass","password")}${btn("cpass",t("save"),"","pri")} <span class="g">${msg?t(msg):""}</span></div><div class="card"><h3>${t("logo")}</h3><input id="lf" type="file" accept="image/*"><div class="hero">${logo()}</div>${btn("deflogo",t("deflogo"))}</div><div class="card">${btn("bak",t("bak"),"","pri")}</div><div class="card">${btn("reset",t("reset"),"","no")}</div>`;
  const all=[...new Set(db.players.flatMap(p=>p.att))],came=db.players.filter(p=>p.att.includes(day));
  return nav+`<div class="card"><label>${t("date")}${inp("day","date","date",day)}</label></div>
- <div class="card"><div class="row">${sel("ageF",[["",t("all")],...[...new Set(db.players.map(p=>p.age))].sort((a,b)=>a-b).map(a=>[a,a])],ageF)}${sel("payF",[["",t("allpay")],["1",t("paid")],["0",t("unpaid")]],payF)}</div><h3>${t("pays")} <bdi>${day.slice(0,7)}</bdi></h3>${[true,false].map(v=>{const L=db.players.filter(p=>paid(p,day.slice(0,7))===v);return `<div><b>${t(v?"paid":"unpaid")} (${L.length})</b>: ${L.map(p=>esc(p.name)).join("، ")}</div>`}).join("")}</div>
- ${db.players.filter(p=>(!ageF||p.age==ageF)&&(!payF||paid(p,day.slice(0,7))===(payF==="1"))).map(p=>{const a=p.att.includes(day);return `<div class="card"><div class="row">${face(p)}<div><b>${esc(p.name)}</b> ${p.blocked?`<span class="no">${t("blocked")}</span>`:""}<div class="m">${t("age")} ${p.age}، ${esc(p.cat)}، ${unit(p.points)}</div></div></div><div class="row">${btn("att",t(a?"present":"mark")+(a?" ✓":""),p.id,a?"ok":"")}${quick(p)}${btn("open",t("profile"),p.id)}${btn("wsend",lang==="ar"?"تقرير واتساب":"WhatsApp report",p.id)}${btn("pay",t(paid(p,day.slice(0,7))?"paid":"unpaid"),p.id,paid(p,day.slice(0,7))?"ok":"")}${manage(p)}</div></div>`}).join("")}
+ <div class="card"><div class="row">${sel("ageF",[["",t("all")],...[...new Set(db.players.map(p=>p.age))].sort((a,b)=>a-b).map(a=>[a,yr(a)])],ageF)}${sel("payF",[["",t("allpay")],["1",t("paid")],["0",t("unpaid")]],payF)}</div><h3>${t("pays")} <bdi>${day.slice(0,7)}</bdi></h3>${[true,false].map(v=>{const L=db.players.filter(p=>paid(p,day.slice(0,7))===v);return `<div><b>${t(v?"paid":"unpaid")} (${L.length})</b>: ${L.map(p=>esc(p.name)).join("، ")}</div>`}).join("")}</div>
+ ${db.players.filter(p=>(!ageF||p.age==ageF)&&(!payF||paid(p,day.slice(0,7))===(payF==="1"))).map(p=>{const a=p.att.includes(day);return `<div class="card"><div class="row">${face(p)}<div><b>${esc(p.name)}</b> ${p.blocked?`<span class="no">${t("blocked")}</span>`:""}<div class="m">${t("age")} ${yr(p.age)}، ${esc(p.cat)}، ${unit(p.points)}</div></div></div><div class="row">${btn("att",t(a?"present":"mark")+(a?" ✓":""),p.id,a?"ok":"")}${quick(p)}${btn("open",t("profile"),p.id)}${btn("wsend",lang==="ar"?"تقرير واتساب":"WhatsApp report",p.id)}${btn("pay",t(paid(p,day.slice(0,7))?"paid":"unpaid"),p.id,paid(p,day.slice(0,7))?"ok":"")}${manage(p)}</div></div>`}).join("")}
  <div class="card"><h3>${t("came")} <bdi>${day}</bdi> (${came.length})</h3>${came.map(p=>`<div>✓ ${esc(p.name)}</div>`).join("")||`<span class="m">${t("none")}</span>`}<hr><div>${t("dates")}:</div><div class="row">${all.sort().reverse().map(d=>btn("day",d,d,d===day?"on":"")).join("")}</div></div>
- <form class="card" id="add"><h3>${t("add")}</h3>${inp("an","pname")}<div class="row">${inp("ag","age","number")}${inp("ac","cat")}</div>${waInp("qwa")}<button class="pri">${t("add")}</button> <span class="w">${msg?t(msg):""}</span></form>`;
+ <form class="card" id="add"><h3>${t("add")}</h3>${inp("au","uname")}${inp("an","pname")}<div class="row">${inp("ag","age","number")}${inp("ac","cat")}</div>${waInp("qwa")}<button class="pri">${t("add")}</button> <span class="w">${msg?t(msg):""}</span></form>`;
 }
 function parentView(){
  const p=byId(user);
- return `<div class="hero me"><div class="who">${face(p)}<h2>${esc(p.name)}</h2></div><div class="stats">${[[t("pts"),p.points],[t("myrank"),`<bdi dir="ltr">${ranked().indexOf(p)+1} / ${db.players.length}</bdi>`],[t("days"),p.att.length],[t("age"),p.age]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join("")}</div><label class="up">📷 ${t("photo")}<input id="ph" type="file" accept="image/*" hidden></label></div>${board(false)}${records()}${rates(p)}${races(p)}<div class="card"><h3>${t("notes")}</h3><div style="white-space:pre-wrap">${esc(p.pub)||t("none")}</div></div>`;
+ return `<div class="hero me"><div class="who">${face(p)}<h2>${esc(p.name)}</h2></div><div class="stats">${[[t("pts"),p.points],[t("myrank"),`<bdi dir="ltr">${ranked().indexOf(p)+1} / ${db.players.length}</bdi>`],[t("days"),p.att.length],[t("age"),yr(p.age)]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join("")}</div><label class="up">📷 ${t("photo")}<input id="ph" type="file" accept="image/*" hidden></label></div>${board(false)}${records()}${rates(p)}${races(p)}<div class="card"><h3>${t("notes")}</h3><div style="white-space:pre-wrap">${esc(p.pub)||t("none")}</div></div>`;
 }
 function modal(){
  const p=open&&byId(open),d=$("dlg");
  if(!p){d.open&&d.close();return}
  const top=d.scrollTop;
- d.innerHTML=`<div class="row">${btn("close",t("close"))}</div>${face(p)}<h2>${esc(p.name)}</h2><p>${unit(p.points)}</p><div class="row">${manage(p)}</div><div class="card">${inp("en","pname","text",p.name)}${inp("eg","age","number",p.age)}${inp("ec","cat","text",p.cat)}${btn("editp",t("edit"),p.id)}</div>
+ d.innerHTML=`<div class="row">${btn("close",t("close"))}</div>${face(p)}<h2>${esc(p.name)}</h2><p>${unit(p.points)}</p><div class="row">${manage(p)}</div><div class="card">${inp("en","pname","text",p.name)}${inp("eg","age","number",yr(p.age))}${inp("ec","cat","text",p.cat)}${btn("editp",t("edit"),p.id)}</div>
  <div class="card"><div class="row">${inp("rv","rate","number",(p.ratings||{})[day]||"")}${btn("rate",t("save"),p.id,"pri")}</div></div>${rates(p)}
  <div class="card"><h3>${t("plog")}</h3>${tags((p.log||[]).slice().reverse().map(x=>x.d+" : "+(x.n>0?"+":"")+x.n))}</div>
  <div class="card"><h3>${t("pays")}</h3>${tags(Object.keys(p.paid||{}).filter(m=>p.paid[m]).sort().reverse())}</div>
@@ -147,6 +153,7 @@ function render(){
  modal();
 }
 Object.assign(T.ar,{all:"كل الأعمار",edit:"تعديل",del1:"مسح السباق؟",paid:"دفع",unpaid:"لم يدفع",allpay:"الكل (الدفع)",pays:"الاشتراكات",rate:"تقييم اليوم من 10",rates:"التقييمات",rec:"سجل الأرقام القياسية",bak:"تنزيل نسخة احتياطية",plog:"سجل النقاط"});
+T.ar.rules="قواعد النقط";T.en.rules="Points rules";
 Object.assign(T.en,{all:"All ages",edit:"Edit",del1:"Delete this race?",paid:"Paid",unpaid:"Not paid",allpay:"All (payment)",pays:"Payments",rate:"Today's rating out of 10",rates:"Ratings",rec:"Club Records",bak:"Download backup",plog:"Points history"});
 let ageF="",payF="",theme=read("maTheme","");
 const paid=(p,m)=>!!(p.paid||{})[m];
@@ -156,16 +163,16 @@ const rates=p=>`<div class="card"><h3>${t("rates")}</h3>${tags(Object.entries(p.
 const sel=(id,opts,v)=>`<select id="${id}">${opts.map(([k,l])=>`<option value="${esc(k)}" ${k==v?"selected":""}>${esc(l)}</option>`).join("")}</select>`;
 function records(){
  const best={};db.players.forEach(p=>p.races.forEach(x=>{const k=p.age+"|"+norm(x.name).toLowerCase();if(!best[k]||x.sec<best[k].x.sec)best[k]={p,x}}));
- const rows=Object.values(best).sort((a,b)=>a.p.age-b.p.age).map(({p,x})=>`<tr><td>${p.age}</td><td>${esc(x.name)}</td><td>${esc(p.name)}</td><td>${x.sec} ${t("s")}</td><td>${x.month}</td></tr>`).join("");
+ const rows=Object.values(best).sort((a,b)=>a.p.age-b.p.age).map(({p,x})=>`<tr><td>${yr(p.age)}</td><td>${esc(x.name)}</td><td>${esc(p.name)}</td><td>${x.sec} ${t("s")}</td><td>${x.month}</td></tr>`).join("");
  return `<div class="card board"><h3>🏆 ${t("rec")}</h3><div class="scroll">${rows?`<table><tr>${["age","race","pname","sec","month"].map(k=>`<th>${t(k)}</th>`).join("")}</tr>${rows}</table>`:t("none")}</div></div>`;
 }
 const A={
  theme(){theme=theme?"":"dark";localStorage.setItem("maTheme",JSON.stringify(theme))},
  pay(id){const p=byId(id),m=day.slice(0,7);p.paid=p.paid||{};p.paid[m]=!p.paid[m]},
  rate(id){const v=+$("rv").value,p=byId(id);if(v>=1&&v<=10){p.ratings=p.ratings||{};p.ratings[day]=v}},
- editp(id){const p=byId(id),name=norm($("en").value),age=+$("eg").value,old=norm(p.name);
-  if(name.split(" ").length!==4||!age||(find(name)&&find(name)!==p)){alert(t("four"));return}
-  db.requests.forEach(x=>{if(norm(x.name)===old)x.name=name});Object.assign(p,{name,age,cat:norm($("ec").value)})},
+ editp(id){const p=byId(id),name=norm($("en").value),age=toAge($("eg").value),old=norm(p.name);
+  if(!name||!age){alert(t("four"));return}
+  db.requests.forEach(x=>{if(x.user?x.user===p.user:norm(x.name)===old)x.name=name});Object.assign(p,{name,age,dob:yr(age)+"-01-01",cat:norm($("ec").value)})},
  redit(v){const[id,i]=v.split(":"),x=byId(id).races[i],n=prompt(t("race"),x.name),sc=n&&prompt(t("sec"),x.sec),m=sc&&prompt(t("month"),x.month);if(m&&+sc>0&&/^\d{4}-\d{2}$/.test(m))Object.assign(x,{name:norm(n),sec:+sc,month:m})},
  rdel(v){const[id,i]=v.split(":");if(confirm(t("del1")))byId(id).races.splice(i,1)},
  bak(){const d={players:db.players.map(({pass,...p})=>p)},a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:"application/json"}));a.download="ma-backup-"+day+".json";a.click()},
@@ -178,13 +185,13 @@ const A={
  att(id){const a=byId(id).att,i=a.indexOf(day);i<0?a.push(day):a.splice(i,1)},
  race(id){const name=norm($("rn").value),sec=+$("rs").value,month=$("rm").value;if(name&&sec>0&&month)byId(id).races.push({name,sec,month})},
  notes(id){const p=byId(id);p.pub=$("pub").value;p.pri=$("pri").value;alert(t("saved"))},
- ok(id){const r=db.requests.find(x=>x.id===id);r.status="approved";const p=find(r.name);if(p){p.pass=r.pass;if(r.wa)p.wa=r.wa}else db.players.push({...pl(r.id,r.name,r.age,"",0,r.pass),wa:r.wa||""})},
+ ok(id){const r=db.requests.find(x=>x.id===id);r.status="approved";const p=db.players.find(x=>r.user?x.user===r.user:norm(x.name)===norm(r.name));if(p){p.pass=r.pass;if(r.wa)p.wa=r.wa}else db.players.push({...pl(r.id,r.name,r.age,"",0,r.pass),wa:r.wa||"",user:r.user||"",dob:r.dob||""})},
  no(id){db.requests.find(x=>x.id===id).status="rejected"},
  cpass(){if($("cp").value){db.coach=$("cp").value;msg="saved"}},
  deflogo(){db.logo=""},
  day(v){day=v},
  block(id){const p=byId(id);p.blocked=!p.blocked},
- del(id){if(!confirm(t("delq")))return;const n=norm(byId(id).name);db.players=db.players.filter(p=>p.id!==id);db.requests=db.requests.filter(x=>norm(x.name)!==n);open=null},
+ del(id){if(!confirm(t("delq")))return;const n=norm(byId(id).name),u=byId(id).user;db.players=db.players.filter(p=>p.id!==id);db.requests=db.requests.filter(x=>x.user?x.user!==u:norm(x.name)!==n);open=null},
  reset(){if(confirm(t("sure")))Object.assign(db,demo())}
 };
 document.addEventListener("click",e=>{
@@ -197,10 +204,10 @@ $("dlg").addEventListener("cancel",()=>open=null);
 document.addEventListener("submit",e=>{
  e.preventDefault();msg="";
  if(e.target.id==="add"){
-  const name=norm($("an").value),age=+$("ag").value,cat=norm($("ac").value),wa=waNum($("qwa").value);
+  const name=norm($("an").value),age=toAge($("ag").value),cat=norm($("ac").value),u=norm($("au").value).toLowerCase(),wa=waNum($("qwa").value);
   if(wa===null){waBad();return}
-  if(name.split(" ").length!==4||!age||!cat)msg="four";else if(find(name))msg="dup";
-  else db.players.push({...pl(Date.now()+"",name,age,cat,0,""),wa});
+  if(!/^.{3,20}$/.test(u)||!name||!age||!cat)msg="four";else if(db.players.some(p=>p.user===u))msg="dup";
+  else db.players.push({...pl(Date.now()+"",name,age,cat,0,""),wa,user:u,dob:yr(age)+"-01-01"});
  }else if(role==="coach"){
   if($("pw").value===db.coach)user="coach";else msg="bad";
  }else{
@@ -240,15 +247,15 @@ render();
 /* ===== Added features (original code above is unchanged) ===== */
 (()=>{
 const L=(a,e)=>lang==="ar"?a:e, today=()=>new Date().toLocaleDateString("en-CA");
-const age=d=>{const b=new Date(d+"T00:00"),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a};
+const age=d=>new Date().getFullYear()-+d.slice(0,4);
 db.coaches=db.coaches||["كابتن زيزو","كابتن مالك","كابتن محمد"];
-let coach=sessionStorage.getItem("maCoach")||"",month=today().slice(0,7),pid="",showRec=false;
+let ptab="board",coach=sessionStorage.getItem("maCoach")||"",month=today().slice(0,7),pid="",showRec=false;
 const link=()=>db.players.forEach(p=>{if(p.dob)Object.defineProperty(p,"age",{get:()=>age(p.dob),set(){},enumerable:false,configurable:true})});
 const card=(h,b)=>`<div class="card"><h3>${h}</h3>${b}</div>`;
 const table=(head,rows)=>rows.length?`<div class="scroll"><table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c??"—")}</td>`).join("")}</tr>`).join("")}</table></div>`:`<span class="m">${t("none")}</span>`;
 /* absence = a day on which any player attended but this one did not */
 const stats=(p,m="")=>{const s=[...new Set(db.players.flatMap(x=>x.att))].filter(d=>d.startsWith(m)),a=s.filter(d=>p.att.includes(d));return{s,a:a.length,x:s.length-a.length,pc:s.length?Math.round(a.length*100/s.length):0}};
-const info=p=>[[L("الاسم","Name"),p.name],[L("تاريخ الميلاد","Date of birth"),p.dob],[t("age"),p.age],[L("الفئة","Category"),p.cat],[t("pts"),p.points],[t("myrank"),ranked().indexOf(p)+1],[L("أيام الحضور","Attended"),stats(p).a],[L("أيام الغياب","Absent"),stats(p).x]];
+const info=p=>[[L("الاسم","Name"),p.name],[t("age"),yr(p.age)],[L("الفئة","Category"),p.cat],[t("pts"),p.points],[t("myrank"),ranked().indexOf(p)+1],[L("أيام الحضور","Attended"),stats(p).a],[L("أيام الغياب","Absent"),stats(p).x]];
 const profile=p=>card(L("ملف اللاعب","Player profile"),face(p)+table(["",""],info(p))+btn("recs",L("الأرقام الشخصية","Records"),"","pri"));
 const leader=()=>card(t("board"),ranked().map((p,i)=>`<div class="row"><b>${i+1}</b>${face(p)}<div class="grow"><b>${esc(p.name)}</b> <span class="m">${esc(p.cat)}</span></div><b>${unit(p.points)}</b></div>`).join(""));
 const records2=p=>{const R=[...(p.recs||[])].sort((a,b)=>a.date.localeCompare(b.date)),best={};
@@ -258,9 +265,9 @@ const records2=p=>{const R=[...(p.recs||[])].sort((a,b)=>a.date.localeCompare(b.
 const evRows=(p,f)=>Object.entries(p.evals||{}).filter(([d])=>f(d)).sort().reverse().map(([d,e])=>[d,e.perf,e.commit,e.note,e.pts,e.by]);
 const evTable=rows=>table([L("التاريخ","Date"),L("الأداء","Performance"),L("الالتزام","Commitment"),L("ملاحظات","Notes"),L("النقاط","Points"),t("coach")],rows);
 const monthly=p=>{const ms=[...new Set([...p.att,...p.races.map(r=>r.month),...(p.log||[]).map(x=>x.d),...Object.keys(p.evals||{})].map(d=>d.slice(0,7)))].sort().reverse();
- return card(L("التقدم الشهري","Monthly progress"),table([L("الشهر","Month"),L("الحضور","Attended"),L("النقاط","Points"),L("السباقات","Races")],ms.map(m=>[m,stats(p,m).a,(p.log||[]).filter(x=>x.d.startsWith(m)).reduce((s,x)=>s+x.n,0),p.races.filter(r=>r.month===m).map(r=>r.name+": "+r.sec+(r.by?" ("+r.by+")":"")).join("، ")])))+card(L("ملاحظات المدرب","Coach notes"),`<p>${esc(p.pub)||t("none")}</p><span class="m">${esc(p.pubBy||"")}</span>`)};
+ return card(L("التقدم الشهري","Monthly progress"),table([L("الشهر","Month"),L("الحضور","Attended"),L("النقاط","Points"),L("السباقات","Races")],ms.map(m=>[m,stats(p,m).a,(p.log||[]).filter(x=>x.d.startsWith(m)).reduce((s,x)=>s+x.n,0),p.races.filter(r=>r.month===m).map(r=>r.name+": "+r.sec+(r.by?" ("+r.by+")":"")).join("، ")])))};
 const byAtt=(p,m)=>[...new Set(Object.entries(p.attBy||{}).filter(([d])=>d.startsWith(m)&&p.att.includes(d)).map(x=>x[1]))].join("، ")||"—";
-const report=p=>{const s=stats(p,month);return[["اسم اللاعب",p.name],["تاريخ الميلاد",p.dob],["العمر",p.age],["الفئة",p.cat],["الشهر",month],["أيام الحضور",s.a],["أيام الغياب",s.x],["نسبة الحضور",s.pc+"%"],["مسجل الحضور",byAtt(p,month)]]};
+const report=p=>{const s=stats(p,month);return[["اسم اللاعب",p.name],["مواليد",yr(p.age)],["الفئة",p.cat],["الشهر",month],["أيام الحضور",s.a],["أيام الغياب",s.x],["نسبة الحضور",s.pc+"%"],["مسجل الحضور",byAtt(p,month)]]};
 /* التقرير الأسبوعي: آخر 7 أيام شاملة اليوم. لا يحتوي على الملاحظة الخاصة بالمدرب */
 const weekly=p=>{const d0=new Date();d0.setDate(d0.getDate()-6);const from=d0.toLocaleDateString("en-CA"),to=today(),in7=d=>d>=from&&d<=to;
  const s=[...new Set(db.players.flatMap(x=>x.att))].filter(in7),a=s.filter(d=>p.att.includes(d)).length;
@@ -272,13 +279,13 @@ const weekly=p=>{const d0=new Date();d0.setDate(d0.getDate()-6);const from=d0.to
  if(p.pub)out.push("ملاحظات المدرب: "+p.pub);
  return out.join("\n")};
 const coachExtra=()=>{const p=byId(pid)||db.players[0];
- return `<form class="card" id="np"><h3>${L("إضافة لاعب جديد","Add New Player")}</h3>${inp("nn","pname")}<label>${L("تاريخ الميلاد","Date of birth")}<input id="nd" type="date" max="${today()}" required></label>${waInp("nwa")}<label>${t("photo")}<input id="nf" type="file" accept="image/*"></label><input id="nc" placeholder="${L("الفئة","Category")}" required><input id="nu" placeholder="${L("اسم المستخدم","Username")}" required><input id="nw" type="password" placeholder="${t("pass")}" required><button class="pri">${t("add")}</button></form>`+
+ return `<form class="card" id="np"><h3>${L("إضافة لاعب جديد","Add New Player")}</h3>${inp("nn","pname")}<input id="nd" type="number" placeholder="${t("age")}">${waInp("nwa")}<label>${t("photo")}<input id="nf" type="file" accept="image/*"></label><input id="nc" placeholder="${L("الفئة","Category")}" required><input id="nu" placeholder="${L("اسم المستخدم","Username")}" required><input id="nw" type="password" placeholder="${t("pass")}" required><button class="pri">${t("add")}</button></form>`+
  (p?card(L("تقرير الحضور الشهري","Monthly Attendance Report"),`${sel("rp",db.players.map(x=>[x.id,x.name]),p.id)}<input id="rmon" type="month" value="${month}">${table(["",""],report(p))}${btn("pdf","Export PDF",p.id,"pri")}`):"")};
 const coachDlg=p=>{const e=(p.evals||{})[day]||{},f=(id,a,en,type="text",v="")=>`<input id="${id}" type="${type}" placeholder="${L(a,en)}" value="${esc(v)}">`;
  return card(L("واتساب ولي الأمر","Parent WhatsApp"),waInp("pwa",p.wa||"")+btn("wsave",t("save"),p.id,"pri")+btn("wsend",L("إرسال التقرير الأسبوعي","Send weekly report"),p.id,"ok"))+
  card(L("تقييم اليوم","Evaluation")+" "+day,f("ep","الأداء","Performance","text",e.perf||"")+f("ec2","الالتزام","Commitment","text",e.commit||"")+f("en2","ملاحظات","Notes","text",e.note||"")+f("ept","نقاط اليوم","Daily points","number",e.pts??"")+btn("ev",t("save"),p.id,"pri"))+
  card(L("رقم قياسي جديد","New record"),f("cn","السباق","Race")+f("cs","نوع السباحة","Style")+f("cd","المسافة (م)","Distance (m)","number")+f("ct","الزمن (ث)","Time (s)","number")+f("cw","التاريخ","Date","date",day)+btn("rec",t("save"),p.id,"pri"))+
- card(L("تاريخ الميلاد","Date of birth"),`<input id="dob" type="date" max="${today()}" value="${p.dob||""}">`+btn("dob",t("save"),p.id,"pri"))+evTable(evRows(p,()=>true))+records2(p)};
+ card(t("age"),`<input id="dob" type="number" placeholder="${t("age")}" value="${yr(p.age)}">`+btn("dob",t("save"),p.id,"pri"))+evTable(evRows(p,()=>true))+records2(p)};
 /* wrap existing actions to record the coach */
 const wrap=(k,after)=>{const o=A[k];A[k]=v=>{const r=o(v);after(v);return r}};
 wrap("att",id=>{const p=byId(id);(p.attBy=p.attBy||{})[day]=coach});
@@ -286,15 +293,15 @@ wrap("notes",id=>{const p=byId(id);p.pubBy=coach});
 wrap("rate",id=>{const p=byId(id);(p.rateBy=p.rateBy||{})[day]=coach});
 const oRace=A.race;A.race=id=>{const R=byId(id).races,n=R.length;oRace(id);if(R.length>n)R[n].by=coach};
 const oEdit=A.redit;A.redit=v=>{oEdit(v);const[id,i]=v.split(":");byId(id).races[i].by=coach};
-wrap("out",()=>{coach="";showRec=false;sessionStorage.removeItem("maCoach")});
+wrap("out",()=>{coach="";showRec=false;ptab="board";sessionStorage.removeItem("maCoach")});
 Object.assign(A,{
  coach(n){coach=n;sessionStorage.setItem("maCoach",n)},
  switch(){coach="";sessionStorage.removeItem("maCoach")},
  addcoach(){const n=norm($("newc").value);if(n&&!db.coaches.includes(n))db.coaches.push(n)},
- recs(){showRec=!showRec},
+ recs(){showRec=!showRec},ptab(v){ptab=v},
  ev(id){const p=byId(id);(p.evals=p.evals||{})[day]={perf:$("ep").value,commit:$("ec2").value,note:$("en2").value,pts:+$("ept").value,by:coach}},
  rec(id){const p=byId(id),r={name:norm($("cn").value),style:norm($("cs").value),dist:+$("cd").value,sec:+$("ct").value,date:$("cw").value,by:coach};if(r.name&&r.style&&r.dist>0&&r.sec>0&&r.date&&r.date<=today())(p.recs=p.recs||[]).push(r);else alert(t("four"))},
- dob(id){const v=$("dob").value;if(v&&v<=today()){byId(id).dob=v;link()}},
+ dob(id){const v=$("dob").value;if(toAge(v)){const p=byId(id);p.dob=v+"-01-01";p.age=toAge(v);link()}},
  pdf(id){pdf(byId(id))},
  wsave(id){const n=waNum($("pwa").value);if(n===null)return waBad();byId(id).wa=n;alert(t("saved"))},
  wsend(id){const p=byId(id);if(!p.wa)return alert(L("سجل رقم الواتساب من ملف اللاعب أولاً","Add the WhatsApp number in the player profile first"));window.open("https://wa.me/"+p.wa+"?text="+encodeURIComponent(weekly(p)),"_blank")}
@@ -316,16 +323,21 @@ render=function(){link();base();if(!user)return;const main=document.querySelecto
   main.insertAdjacentHTML("afterbegin",`<div class="row"><b>${esc(coach)}</b>${btn("switch",L("تغيير المدرب","Switch coach"))}</div>`);
   if(tab==="players")main.insertAdjacentHTML("beforeend",coachExtra());
   const p=open&&byId(open);if(p)$("dlg").insertAdjacentHTML("beforeend",coachDlg(p));
- }else{const p=byId(user);main.insertAdjacentHTML("afterbegin",profile(p)+leader()+(showRec?records2(p):"")+card("Today's Evaluations",evTable(evRows(p,d=>d===today())))+card(L("التقييمات السابقة","Previous evaluations"),evTable(evRows(p,d=>d<today())))+monthly(p))}
+ }else{const p=byId(user),hero=parentView().split(board(false))[0];
+  const nav=[["board","🏆 "+L("الترتيب","Leaderboard")],["rec","🥇 "+t("rec")],["notes","📝 "+L("ملاحظات المدرب","Coach notes")],["me","👤 "+L("الملف","Profile")]];
+  const body={board:()=>board(false),rec:()=>records()+races(p)+records2(p),
+   notes:()=>card(t("notes"),`<div style="white-space:pre-wrap">${esc(p.pub)||t("none")}</div><span class="m">${esc(p.pubBy||"")}</span>`)+card(L("تقييمات النهارده","Today's Evaluations"),evTable(evRows(p,d=>d===today())))+rates(p)+monthly(p),
+   me:()=>hero};
+  main.innerHTML=`<div class="ptabs">${nav.map(([k,v])=>btn("ptab",v,k,ptab===k?"pri":"")).join("")}</div>`+body[ptab]()}
 };
 const hash=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
 const shrink=f=>new Promise(ok=>{if(!f)return ok("");const i=new Image();i.onload=()=>{const c=document.createElement("canvas"),m=Math.min(i.width,i.height);c.width=c.height=240;c.getContext("2d").drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,240,240);ok(c.toDataURL("image/jpeg",.8))};i.onerror=()=>ok("");i.src=URL.createObjectURL(f)});
 window.addEventListener("submit",async e=>{
  if(e.target.id==="np"){e.preventDefault();e.stopImmediatePropagation();
-  const name=norm($("nn").value),dob=$("nd").value,u=norm($("nu").value),pw=$("nw").value,cat=norm($("nc").value),file=$("nf").files[0],wa=waNum($("nwa").value);
+  const name=norm($("nn").value),dob=toAge($("nd").value)?$("nd").value+"-01-01":"",u=norm($("nu").value).toLowerCase(),pw=$("nw").value,cat=norm($("nc").value),file=$("nf").files[0],wa=waNum($("nwa").value);
   if(wa===null)return waBad();
-  if(name.split(" ").length!==4||!dob||dob>today()||!u||!pw||!cat)return alert(t("four"));
-  if(find(name)||db.players.some(p=>p.user===u))return alert(t("dup"));
+  if(!/^.{3,20}$/.test(u)||!name||!dob||dob>today()||!u||!pw||!cat)return alert(t("four"));
+  if(db.players.some(p=>p.user===u))return alert(t("dup"));
   const p=pl(Date.now()+"",name,0,cat,0,"");Object.assign(p,{wa,dob,user:u,hash:await hash(p.id+pw),createdBy:coach,photo:await shrink(file)});delete p.age;db.players.push(p);link();save();render();return}
  if(e.target.id==="f"&&role==="parent"&&mode==="join"&&find($("n").value)?.hash){e.preventDefault();e.stopImmediatePropagation();msg="dup";render();return}
  if(e.target.id==="f"&&role==="parent"&&mode==="in"){const v=norm($("n").value),p=db.players.find(x=>x.hash&&(x.user===v||norm(x.name)===v));if(!p)return;
@@ -338,6 +350,12 @@ save();render();
 </script>
 <style>
 /* pool theme */
+.rule{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--b)}.rule b{margin-inline-start:auto;white-space:nowrap}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input,select,textarea{font-size:max(16px,1rem);min-width:0}button{touch-action:manipulation}
+@media(min-width:700px){.ptabs{grid-template-columns:repeat(4,1fr)!important}}
+@media(min-width:1100px){main{max-width:1100px}.board{max-width:820px}}
+.ptabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 header .logo text{display:none}
 header{background:linear-gradient(120deg,#114F82,#1769AA 55%,#1c9ac4);position:relative;padding-bottom:18px}
 header::after{content:"";position:absolute;inset:auto 0 0;height:9px;background:radial-gradient(circle,#fff 0 3px,transparent 4px) 0 0/54px 9px,repeating-linear-gradient(90deg,#e5484d 0 54px,#ffd23f 54px 108px,#1769AA 108px 162px)}
@@ -365,7 +383,7 @@ let token=localStorage.getItem("maToken")||"",version=0,last="",busy=false,queue
 const api=async body=>{const r=await fetch("api/db",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw 0;return r.json()};
 const offline=()=>alert(lang==="ar"?"مفيش اتصال بالسيرفر، آخر تعديل لسه ما اتحفظش":"Cannot reach the server, the last change is not saved yet");
 const local=save;
-const put=o=>{version=o.version;if(o.token){token=o.token;localStorage.setItem("maToken",token)}db=o.data;last=JSON.stringify(db);local()};
+const put=o=>{version=o.version;o.data.players.forEach(p=>{if(p.dob)p.age=yr(+p.dob.slice(0,4))});if(o.token){token=o.token;localStorage.setItem("maToken",token)}db=o.data;last=JSON.stringify(db);local()};
 const redraw=()=>{if(!open&&!document.activeElement.matches("input,textarea,select"))render()};
 async function push(){
   if(busy){queued=true;return}
@@ -402,7 +420,7 @@ window.addEventListener("submit",async e=>{
   e.preventDefault();e.stopImmediatePropagation();msg="";
   const pw=$("pw").value;let body;
   if(role==="coach")body={a:"coach",pw};
-  else if(mode==="join"){const wa=waNum($("wa").value);if(wa===null)return waBad();body={a:"join",name:$("n").value,age:$("g").value,pw,wa}}
+  else if(mode==="join"){const wa=waNum($("wa").value);if(wa===null)return waBad();body={a:"join",name:$("n").value,nick:$("nk").value,age:$("g").value,pw,wa}}
   else body={a:"parent",name:$("n").value,pw};
   try{const o=await api(body);if(o.data){put(o);user=o.user}else{msg=o.msg;if(msg==="sent")mode="in"}}catch(x){return offline()}
   render();
@@ -410,6 +428,29 @@ window.addEventListener("submit",async e=>{
 if(!token&&user){user=null;render()}
 pull();setInterval(()=>{if(!document.hidden)pull()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
+})();
+</script>
+<style>
+img.emo{width:1.2em;height:1.2em;vertical-align:-.22em;display:inline-block}
+.face img.emo{width:30px;height:30px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+header{padding-inline:max(14px,calc((100% - 932px)/2))}
+@media(min-width:700px){.ptabs{grid-template-columns:repeat(4,1fr)}}
+</style>
+<script>
+/* إيموجي 3D شبه الآيفون على الأجهزة اللي مش Apple */
+(()=>{
+if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))return;
+const re=/(\p{Extended_Pictographic}\uFE0F?)/u;
+const img=ch=>{const i=document.createElement("img");i.className="emo";i.alt=ch;i.onerror=()=>{const t=document.createTextNode(ch);seen.add(t);i.replaceWith(t)};
+  i.src="https://cdn.jsdelivr.net/npm/@lobehub/fluent-emoji-3d@1.1.0/assets/"+ch.codePointAt(0).toString(16)+".webp";return i};
+const seen=new WeakSet();
+const swap=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),list=[];
+  while(w.nextNode()){const n=w.currentNode;if(!seen.has(n)&&re.test(n.data)&&!n.parentElement.closest("textarea,option,script,style,svg"))list.push(n)}
+  list.forEach(n=>n.replaceWith(...n.data.split(re).map((s,k)=>{if(k%2)return img(s);const t=document.createTextNode(s);seen.add(t);return t})))};
+const mo=new MutationObserver(()=>{mo.disconnect();swap(document.body);watch()});
+const watch=()=>mo.observe(document.body,{childList:true,subtree:true});
+swap(document.body);watch();
 })();
 </script>
 </body>

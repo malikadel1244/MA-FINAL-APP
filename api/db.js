@@ -43,18 +43,18 @@ module.exports = async (req, res) => {
       const ok = me => send({ data: view(d, me), version: v, token: me === "coach" ? coachToken(d) : playerToken(me), user: me === "coach" ? "coach" : me.id });
       if (b.a === "coach") return b.pw === d.coach ? ok("coach") : send({ msg: "bad" });
       if (b.a === "parent" || b.a === "join") {
-        const name = norm(b.name), pw = String(b.pw || ""), locked = "s:" + sha(pw);
-        const p = d.players.find(x => x.user === name || norm(x.name) === name);
-        const r = [...d.requests].reverse().find(x => norm(x.name) === name);
+        const name = norm(b.name).toLowerCase(), nick = norm(b.nick), pw = String(b.pw || ""), locked = "s:" + sha(pw);
+        const p = d.players.find(x => x.user ? x.user.toLowerCase() === name : norm(x.name).toLowerCase() === name);
+        const r = [...d.requests].reverse().find(x => x.user === name);
         if (p && p.blocked) return send({ msg: "blocked" });
         if (b.a === "parent") {
           if (p && (p.hash ? sha(p.id + pw) === p.hash : p.pass === locked)) return ok(p);
           return send({ msg: r && r.pass === locked && r.status !== "approved" ? (r.status === "pending" ? "pend" : "rej") : "bad" });
         }
-        const age = +b.age, wa = String(b.wa || "");
-        if (name.split(" ").length !== 4 || name.length > 80 || !age || !pw || !/^\d{10,15}$/.test(wa)) return send({ msg: "four" });
-        if ((p && (p.pass || p.hash)) || (r && r.status === "pending") || d.requests.length > 500) return send({ msg: "dup" });
-        d.requests.push({ id: Date.now() + "", name, age, pass: locked, wa, date: new Date().toISOString().slice(0, 10), status: "pending" });
+        const now = new Date().getFullYear(), born = +b.age, age = born >= now - 80 && born <= now - 2 ? now - born : 0, wa = String(b.wa || "");
+        if (!/^.{3,20}$/.test(name) || !nick || nick.length > 30 || !age || !pw || !/^\d{10,15}$/.test(wa)) return send({ msg: "four" });
+        if ((p && (p.pass || p.hash)) /* يوزر محجوز */ || (r && r.status === "pending") || d.requests.length > 500) return send({ msg: "dup" });
+        d.requests.push({ id: Date.now() + "", user: name, name: nick, age, dob: born + "-01-01", pass: locked, wa, date: new Date().toISOString().slice(0, 10), status: "pending" });
         if (await write(row, d, v)) return send({ msg: "sent" });
         continue;
       }
@@ -71,10 +71,12 @@ module.exports = async (req, res) => {
         if (b.version !== v) return send({ data: d, version: v, token: coachToken(d), conflict: true });
         const next = b.data;
         if (!next || !Array.isArray(next.players) || !Array.isArray(next.requests) || !next.coach) return send({ error: "data" }, 400);
+        const users = next.players.map(p => String(p.user || "").toLowerCase()).filter(Boolean);
+        if (new Set(users).size !== users.length) return send({ error: "dup" }, 400);
         // طلبات وصلت بعد آخر تحديث عند المدرب ما تضيعش
         if (next.players.length || next.requests.length)
           next.requests.push(...d.requests.filter(x => x.status === "pending" && !next.requests.some(y => y.id === x.id)
-            && !next.players.some(p => norm(p.name) === norm(x.name))));
+            && !next.players.some(p => p.user === x.user)));
         if (await write(row, next, v + 1)) return send({ data: next, version: v + 1, token: coachToken(next) });
         continue;
       }
