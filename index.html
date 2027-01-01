@@ -124,8 +124,7 @@ function coachView(){
  return nav+`<div class="card"><label>${t("date")}${inp("day","date","date",day)}</label></div>
  <div class="card"><div class="row">${sel("ageF",[["",t("all")],...[...new Set(db.players.map(p=>p.age))].sort((a,b)=>a-b).map(a=>[a,yr(a)])],ageF)}${sel("payF",[["",t("allpay")],["1",t("paid")],["0",t("unpaid")]],payF)}</div><h3>${t("pays")} <bdi>${day.slice(0,7)}</bdi></h3>${[true,false].map(v=>{const L=db.players.filter(p=>paid(p,day.slice(0,7))===v);return `<div><b>${t(v?"paid":"unpaid")} (${L.length})</b>: ${L.map(p=>esc(p.name)).join("، ")}</div>`}).join("")}</div>
  ${db.players.filter(p=>(!ageF||p.age==ageF)&&(!payF||paid(p,day.slice(0,7))===(payF==="1"))).map(p=>{const a=p.att.includes(day);return `<div class="card"><div class="row">${face(p)}<div><b>${esc(p.name)}</b> ${p.blocked?`<span class="no">${t("blocked")}</span>`:""}<div class="m">${t("age")} ${yr(p.age)}، ${esc(p.cat)}، ${unit(p.points)}</div></div></div><div class="row">${btn("att",t(a?"present":"mark")+(a?" ✓":""),p.id,a?"ok":"")}${quick(p)}${btn("open",t("profile"),p.id)}${btn("wsend",lang==="ar"?"تقرير واتساب":"WhatsApp report",p.id)}${btn("pay",t(paid(p,day.slice(0,7))?"paid":"unpaid"),p.id,paid(p,day.slice(0,7))?"ok":"")}${manage(p)}</div></div>`}).join("")}
- <div class="card"><h3>${t("came")} <bdi>${day}</bdi> (${came.length})</h3>${came.map(p=>`<div>✓ ${esc(p.name)}</div>`).join("")||`<span class="m">${t("none")}</span>`}<hr><div>${t("dates")}:</div><div class="row">${all.sort().reverse().map(d=>btn("day",d,d,d===day?"on":"")).join("")}</div></div>
- <form class="card" id="add"><h3>${t("add")}</h3>${inp("au","uname")}${inp("an","pname")}<div class="row">${inp("ag","age","number")}${inp("ac","cat")}</div>${waInp("qwa")}<button class="pri">${t("add")}</button> <span class="w">${msg?t(msg):""}</span></form>`;
+ <div class="card"><h3>${t("came")} <bdi>${day}</bdi> (${came.length})</h3>${came.map(p=>`<div>✓ ${esc(p.name)}</div>`).join("")||`<span class="m">${t("none")}</span>`}<hr><div>${t("dates")}:</div><div class="row">${all.sort().reverse().map(d=>btn("day",d,d,d===day?"on":"")).join("")}</div></div>`;
 }
 function parentView(){
  const p=byId(user);
@@ -163,7 +162,7 @@ const rates=p=>`<div class="card"><h3>${t("rates")}</h3>${tags(Object.entries(p.
 const sel=(id,opts,v)=>`<select id="${id}">${opts.map(([k,l])=>`<option value="${esc(k)}" ${k==v?"selected":""}>${esc(l)}</option>`).join("")}</select>`;
 function records(){
  const best={};db.players.forEach(p=>p.races.forEach(x=>{const k=p.age+"|"+norm(x.name).toLowerCase();if(!best[k]||x.sec<best[k].x.sec)best[k]={p,x}}));
- const rows=Object.values(best).sort((a,b)=>a.p.age-b.p.age).map(({p,x})=>`<tr><td>${yr(p.age)}</td><td>${esc(x.name)}</td><td>${esc(p.name)}</td><td>${x.sec} ${t("s")}</td><td>${x.month}</td></tr>`).join("");
+ const rows=Object.values(best).sort((a,b)=>a.p.age-b.p.age).map(({p,x})=>`<tr><td>${yr(p.age)}</td><td>${esc(x.name)}</td><td>${p.photo?face(p).replace('class="face"','class="face" style="width:28px;height:28px;vertical-align:middle;margin-inline-end:6px"'):""}${esc(p.name)}</td><td>${x.sec} ${t("s")}</td><td>${x.month}</td></tr>`).join("");
  return `<div class="card board"><h3>🏆 ${t("rec")}</h3><div class="scroll">${rows?`<table><tr>${["age","race","pname","sec","month"].map(k=>`<th>${t(k)}</th>`).join("")}</tr>${rows}</table>`:t("none")}</div></div>`;
 }
 const A={
@@ -324,10 +323,11 @@ render=function(){link();base();if(!user)return;const main=document.querySelecto
   if(tab==="players")main.insertAdjacentHTML("beforeend",coachExtra());
   const p=open&&byId(open);if(p)$("dlg").insertAdjacentHTML("beforeend",coachDlg(p));
  }else{const p=byId(user),hero=parentView().split(board(false))[0];
-  const nav=[["board","🏆 "+L("الترتيب","Leaderboard")],["rec","🥇 "+t("rec")],["notes","📝 "+L("ملاحظات المدرب","Coach notes")],["me","👤 "+L("الملف","Profile")]];
+  const nav=[["board","🏆 "+L("الترتيب","Leaderboard")],["rec","🥇 "+t("rec")],["notes","📝 "+L("ملاحظات المدرب","Coach notes")],["me","👤 "+L("الملف","Profile")],["pwset","⚙️ "+t("set")]];
   const body={board:()=>board(false),rec:()=>records()+races(p)+records2(p),
    notes:()=>card(t("notes"),`<div style="white-space:pre-wrap">${esc(p.pub)||t("none")}</div><span class="m">${esc(p.pubBy||"")}</span>`)+card(L("تقييمات النهارده","Today's Evaluations"),evTable(evRows(p,d=>d===today())))+rates(p)+monthly(p),
-   me:()=>hero};
+   me:()=>hero,
+   pwset:()=>card(t("set"),`<input id="np1" type="password" placeholder="${L("الباسورد الجديد","New password")}"><input id="np2" type="password" placeholder="${L("اكتبه تاني","Repeat password")}">${btn("mypw",t("save"),"","pri")}`)};
   main.innerHTML=`<div class="ptabs">${nav.map(([k,v])=>btn("ptab",v,k,ptab===k?"pri":"")).join("")}</div>`+body[ptab]()}
 };
 const hash=async s=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,"0")).join("");
@@ -425,7 +425,54 @@ window.addEventListener("submit",async e=>{
   try{const o=await api(body);if(o.data){put(o);user=o.user}else{msg=o.msg;if(msg==="sent")mode="in"}}catch(x){return offline()}
   render();
 },true);
+/* نسيت كلمة المرور */
+let temp=null;
+let fOpen=false,fName="",fWa="";
+A.fopen=()=>{fName=$("n").value;fOpen=true};
+A.forgot=async()=>{
+  const name=norm($("n").value),wa=waNum($("fwa").value);
+  if(!name)return alert(L2("اكتب اليوزر نيم الأول","Enter your username first"));
+  if(wa===null)return waBad();
+  try{const o=await api({a:"forgot",name,wa});
+    if(o.msg==="sent"||o.msg==="auto"){fOpen=false;fWa="";render()}
+    alert(o.msg==="auto"?L2("بعتنا باسورد مؤقت على الواتساب. ادخل بيه خلال 30 دقيقة وغيّره","We sent a temporary password on WhatsApp. Log in within 30 minutes and change it"):o.msg==="sent"?L2("تم إرسال الطلب للمدرب. هيوصلك باسورد مؤقت على الواتساب","Request sent. You will get a temporary password on WhatsApp"):o.msg==="blocked"?t("blocked"):L2("اليوزر ده مش موجود","Username not found"))}catch(e){offline()}
+};
+document.addEventListener("input",e=>{if(e.target.id==="fwa")fWa=e.target.value;if(e.target.id==="n"&&fOpen)fName=e.target.value});
+const answer=async(pid,yes)=>{
+  const wa=(db.resets||[]).find(r=>r.pid===pid)?.wa;
+  try{const o=await api({a:"resetpw",token,pid,yes});if(o.out)return logout();if(!o.data)return offline();put(o);temp=o.temp?{pid,pw:o.temp,wa}:temp;render();if(o.temp&&wa)document.querySelector('a[href^="whatsapp:"]')?.click()}catch(e){offline()}
+};
+A.fok=v=>{answer(v,true)};
+A.fno=v=>{answer(v,false)};
+A.mypw=async()=>{
+  const pw=$("np1").value;
+  if(pw.length<4)return alert(L2("الباسورد لازم 4 حروف أو أرقام على الأقل","Use at least 4 characters"));
+  if(pw!==$("np2").value)return alert(L2("الباسوردين مش زي بعض","Passwords do not match"));
+  try{const o=await api({a:"mypw",token,pw});if(o.out)return logout();if(!o.data)return offline();put(o);$("np1").value=$("np2").value="";alert(t("saved"))}catch(e){offline()}
+};
+const L2=(a,e)=>lang==="ar"?a:e,before=render;
+render=function(){
+  before();
+  const main=document.querySelector("#app main");if(!main)return;
+  if(!user){
+    if(role==="parent"&&mode==="in"){
+      $("f").insertAdjacentHTML("beforeend",fOpen?`<hr><input id="fwa" type="tel" placeholder="${L2("رقم واتساب عشان يتبعتلك باسورد مؤقت","WhatsApp number for a temporary password")}" value="${esc(fWa)}">${btn("forgot",L2("إرسال الطلب للمدرب","Send request to coach"),"","pri")}`:`<p style="text-align:center">${btn("fopen",L2("نسيت كلمة المرور؟","Forgot password?"),"","quiet")}</p>`);
+      if(fOpen&&!$("n").value)$("n").value=fName;
+    }
+    return;
+  }
+  const nav=user==="coach"&&main.querySelector('[data-a="tab"][data-v="reqs"]');if(!nav)return;
+  const R=(db.resets||[]).filter(r=>byId(r.pid));
+  if(R.length)nav.insertAdjacentHTML("beforeend",` <span class="badge">🔑 ${R.length}</span>`);
+  if(tab!=="reqs")return;
+  let h=R.map(r=>`<div class="card"><b>🔑 ${esc(byId(r.pid).name)}</b><div>${L2("نسي كلمة المرور","Forgot password")} (${r.date})</div><div>${L2("الرقم","Number")}: <bdi>${esc(r.wa||"—")}</bdi></div>${r.wa&&r.wa===byId(r.pid).wa?`<div class="g">✅ ${L2("نفس الرقم المتسجل","Matches the registered number")}</div>`:`<div class="no">⚠️ ${L2("مش نفس الرقم المتسجل، اتأكد قبل ما توافق","Not the registered number, check before approving")}${byId(r.pid).wa?` (<bdi>${esc(byId(r.pid).wa)}</bdi>)`:""}</div>`}<div class="row">${btn("fok",t("ok"),r.pid,"ok")}${btn("fno",t("no"),r.pid,"no")}</div></div>`).join("");
+  const p=temp&&byId(temp.pid);
+  if(p){const text=encodeURIComponent(L2("الباسورد المؤقت: ","Temporary password: ")+temp.pw+L2("\nادخل بيه وغيّره من الإعدادات","\nLog in and change it in Settings"));
+    h=`<div class="card"><b>${esc(p.name)}</b><div>${L2("الباسورد المؤقت","Temporary password")}: <bdi><b>${temp.pw}</b></bdi></div>${temp.wa?`<a href="whatsapp://send?phone=${temp.wa}&text=${text}">${L2("إرسال على الواتساب","Send on WhatsApp")}</a>`:""}</div>`+h}
+  nav.parentElement.insertAdjacentHTML("afterend",h);
+};
 if(!token&&user){user=null;render()}
+render();
 pull();setInterval(()=>{if(!document.hidden)pull()},20000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
 })();
